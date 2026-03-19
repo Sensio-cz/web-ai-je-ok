@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI je OK — Praktick&aacute; AI komunita pro Česko</title>
+  <meta name="description" content="M&eacute;ně hype, v&iacute;c praxe. Lok&aacute;ln&iacute; komunita AI nadšenců — agenti, governance, use-casy. Ostrava, Olomouc, Praha.">
+  <meta property="og:title" content="AI je OK — Praktick&aacute; AI komunita pro Česko">
+  <meta property="og:description" content="M&eacute;ně hype, v&iacute;c praxe. Hands-on setk&aacute;v&aacute;n&iacute; kolem AI, automatizace a agentů.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.aijeok.cz">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav__container">
+      <a href="#" class="nav__logo">
+        <span class="nav__logo-text">AI je OK</span>
+      </a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#o-nas" class="nav__link">O n&aacute;s</a></li>
+        <li><a href="#jak-to-funguje" class="nav__link">Jak to funguje</a></li>
+        <li><a href="#use-casy" class="nav__link">Use-casy</a></li>
+        <li><a href="#nastroje" class="nav__link">N&aacute;stroje</a></li>
+        <li><a href="#lide" class="nav__link">Lid&eacute;</a></li>
+        <li><a href="#faq" class="nav__link">FAQ</a></li>
+        <li><a href="#pripoj-se" class="nav__link nav__link--cta">Připoj se</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="hero">
+    <div class="hero__bg">
+      <div class="hero__grid"></div>
+    </div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__badge">Komunita praktick&eacute; AI pro Česko</div>
+        <h1 class="hero__title">
+          <span class="hero__title-line">AI je lopata.</span>
+          <span class="hero__title-line hero__title-line--accent">Mozek jste vy.</span>
+        </h1>
+        <p class="hero__subtitle">
+          Sd&iacute;l&iacute;me postupy, kter&eacute; funguj&iacute;. Bez bullshitu, bez hype.
+          Agenti, governance, automatizace &mdash; od sandboxu k re&aacute;ln&yacute;m &uacute;spor&aacute;m.
+        </p>
+        <div class="hero__actions">
+          <a href="#pripoj-se" class="btn btn--primary btn--lg">Připoj se ke komunite</a>
+          <a href="#use-casy" class="btn btn--outline btn--lg">Uk&aacute;zky z praxe</a>
+        </div>
+        <div class="hero__cities">
+          <span class="hero__city">Ostrava</span>
+          <span class="hero__city-sep">/</span>
+          <span class="hero__city">Olomouc</span>
+          <span class="hero__city-sep">/</span>
+          <span class="hero__city">Praha</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats bar -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats__grid">
+        <div class="stats__item">
+          <span class="stats__number" data-count="3">0</span>
+          <span class="stats__label">města</span>
+        </div>
+        <div class="stats__item">
+          <span class="stats__number" data-count="120">0</span>
+          <span class="stats__label">workshopů</span>
+        </div>
+        <div class="stats__item">
+          <span class="stats__number" data-count="1000">0</span>
+          <span class="stats__label">&uacute;častn&iacute;ků</span>
+        </div>
+        <div class="stats__item">
+          <span class="stats__number">&#8734;</span>
+          <span class="stats__label">use-casů</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O n&aacute;s -->
+  <section class="section" id="o-nas">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">O komunitě</span>
+        <h2 class="section__title">M&eacute;ně hype, v&iacute;c praxe</h2>
+        <p class="section__desc">
+          Vznikli jsme organicky z neform&aacute;ln&iacute;ch setk&aacute;v&aacute;n&iacute; lid&iacute; kolem AI v Ostravě.
+          Postupně se rozl&eacute;v&aacute;me do dalš&iacute;ch měst. Řeš&iacute;me potřebu lok&aacute;ln&iacute;,
+          bezbarierov&eacute; a praktick&eacute; platformy, kde se sd&iacute;l&iacute; re&aacute;ln&eacute; postupy.
+        </p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3 class="value-card__title">Praktičnost</h3>
+          <p class="value-card__text">Nejdř&iacute;v procesy, pak n&aacute;stroje. Sd&iacute;l&iacute;me to, co re&aacute;lně funguje &mdash; včetně chyb.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 class="value-card__title">Bezpečnost</h3>
+          <p class="value-card__text">Sandbox, lok&aacute;ln&iacute; modely, governance. Bezpečně, lok&aacute;lně, česky.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="value-card__title">Otevřenost</h3>
+          <p class="value-card__text">Mix začátečn&iacute;ků a pokročil&yacute;ch. Safe space pro dotazy, hnízda pro deep-dive.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3 class="value-card__title">Lok&aacute;lnost</h3>
+          <p class="value-card__text">Ostrava, Olomouc, Praha &mdash; a d&aacute;l. Grassroots s&iacute;ť po cel&eacute;m Česku.</p>
+        </div>
+      </div>
+
+      <blockquote class="quote">
+        <p>&bdquo;Je to takov&aacute; živeln&aacute; akce. AI bez p&oacute;di&iacute;: praktick&aacute; setk&aacute;n&iacute;, speed networking, skutečn&eacute; propojen&iacute;.&ldquo;</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Jak to funguje -->
+  <section class="section section--alt" id="jak-to-funguje">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Jak to funguje</span>
+        <h2 class="section__title">Show, don&apos;t tell</h2>
+        <p class="section__desc">Naše setk&aacute;n&iacute; jsou praktick&aacute;, interaktivn&iacute; a bez zbytečn&yacute;ch prezentac&iacute;.</p>
+      </div>
+
+      <div class="formats-grid">
+        <div class="format-card">
+          <div class="format-card__number">01</div>
+          <h3 class="format-card__title">Speed dating</h3>
+          <p class="format-card__text">Rychl&eacute; kolečko: kdo jsem, co děl&aacute;m, co ček&aacute;m. Každ&yacute; se potk&aacute; se všemi &mdash; full-mesh sezn&aacute;men&iacute;.</p>
+          <span class="format-card__time">~15 min</span>
+        </div>
+        <div class="format-card">
+          <div class="format-card__number">02</div>
+          <h3 class="format-card__title">Demo bloky</h3>
+          <p class="format-card__text">Kr&aacute;tk&eacute; uk&aacute;zky (10&ndash;15 min) toho, na čem děl&aacute;te. Ž&aacute;dn&eacute; slideware &mdash; živě, s re&aacute;ln&yacute;mi n&aacute;stroji.</p>
+          <span class="format-card__time">10&ndash;15 min / demo</span>
+        </div>
+        <div class="format-card">
+          <div class="format-card__number">03</div>
+          <h3 class="format-card__title">Hn&iacute;zda</h3>
+          <p class="format-card__text">3&ndash;4 tematick&eacute; stoly s nahr&aacute;v&aacute;n&iacute;m. Deep-dive do konkr&eacute;tn&iacute;ch t&eacute;mat. V&yacute;stupy sd&iacute;l&iacute;me jako &bdquo;v&yacute;cucy&ldquo;.</p>
+          <span class="format-card__time">30&ndash;45 min</span>
+        </div>
+        <div class="format-card">
+          <div class="format-card__number">04</div>
+          <h3 class="format-card__title">Workshopy &amp; clinic</h3>
+          <p class="format-card__text">Hands-on bloky: Cursor, Copilot Studio, agenti, governance. Live coding a vibe coding sessions.</p>
+          <span class="format-card__time">60&ndash;90 min</span>
+        </div>
+      </div>
+
+      <div class="checklist-box">
+        <h3 class="checklist-box__title">Jak se připravit na setkání</h3>
+        <ul class="checklist">
+          <li class="checklist__item">Přines konkr&eacute;tn&iacute; use-case nebo ot&aacute;zku</li>
+          <li class="checklist__item">Měj připraven&eacute; demo (pokud chceš uk&aacute;zat)</li>
+          <li class="checklist__item">Notebook s n&aacute;stroji, kter&eacute; použ&iacute;v&aacute;š</li>
+          <li class="checklist__item">Otevřenou mysl a ochotu sd&iacute;let i chyby</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use-casy -->
+  <section class="section" id="use-casy">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Z praxe</span>
+        <h2 class="section__title">Re&aacute;ln&eacute; v&yacute;sledky, ne sliby</h2>
+        <p class="section__desc">Konkr&eacute;tn&iacute; př&iacute;pady z naš&iacute; komunity. S č&iacute;sly, n&aacute;stroji a postupy.</p>
+      </div>
+
+      <div class="cases-grid">
+        <article class="case-card">
+          <div class="case-card__header">
+            <span class="case-card__category">Finance / HR</span>
+            <span class="case-card__metric">-95% času</span>
+          </div>
+          <h3 class="case-card__title">Mzdov&aacute; agenda: z 5 hodin na 2&times;15 minut</h3>
+          <p class="case-card__text">Automatizace mzdov&eacute;ho workflow pomoc&iacute; AI agentů. Kontrola, validace, generov&aacute;n&iacute; v&yacute;stupů &mdash; vše v sandboxu s lidsk&yacute;m dohledem.</p>
+          <div class="case-card__tools">
+            <span class="tool-tag">Claude</span>
+            <span class="tool-tag">MCP</span>
+            <span class="tool-tag">Google Sheets</span>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card__header">
+            <span class="case-card__category">V&yacute;voj</span>
+            <span class="case-card__metric">4 devs ušetřeno</span>
+          </div>
+          <h3 class="case-card__title">Programátoři šetří půl milionu měs&iacute;čně</h3>
+          <p class="case-card__text">AI asistenti v k&oacute;du zv&yacute;šili produktivitu natolik, že nebylo potřeba najmout 4 dalš&iacute; programátory.</p>
+          <div class="case-card__tools">
+            <span class="tool-tag">Cursor</span>
+            <span class="tool-tag">GitHub Copilot</span>
+            <span class="tool-tag">Claude</span>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card__header">
+            <span class="case-card__category">QA / Agenti</span>
+            <span class="case-card__metric">283 chyb opraveno</span>
+          </div>
+          <h3 class="case-card__title">Sandbox test: auto-opravy po 9 hodin&aacute;ch</h3>
+          <p class="case-card__text">Agent v sandboxu našel 283 chyb a automaticky je opravil. Ř&iacute;zen&eacute; kroky 1&ndash;7 s auditem &bdquo;hotovo&ldquo; na konci.</p>
+          <div class="case-card__tools">
+            <span class="tool-tag">Claude Code</span>
+            <span class="tool-tag">Sandbox</span>
+            <span class="tool-tag">QA vrstva</span>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card__header">
+            <span class="case-card__category">Marketing</span>
+            <span class="case-card__metric">Automatizace</span>
+          </div>
+          <h3 class="case-card__title">Data-driven reporty z Meta &amp; GA</h3>
+          <p class="case-card__text">Automatick&eacute; marketingov&eacute; reporty z Google Analytics a Meta Ads. SEO inspirace a datov&eacute; v&yacute;stupy na kl&iacute;č.</p>
+          <div class="case-card__tools">
+            <span class="tool-tag">GA</span>
+            <span class="tool-tag">Meta</span>
+            <span class="tool-tag">Apps Script</span>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card__header">
+            <span class="case-card__category">Video</span>
+            <span class="case-card__metric">Game changer</span>
+          </div>
+          <h3 class="case-card__title">Generativn&iacute; video: Kling, Hylu, VO3</h3>
+          <p class="case-card__text">Pravideln&eacute; přep&iacute;n&aacute;n&iacute; mezi n&aacute;stroji podle aktu&aacute;ln&iacute; funkčnosti. Kling jako posledn&iacute; &bdquo;game changer&ldquo;.</p>
+          <div class="case-card__tools">
+            <span class="tool-tag">Kling</span>
+            <span class="tool-tag">Hylu</span>
+            <span class="tool-tag">VO3</span>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card__header">
+            <span class="case-card__category">Procesy</span>
+            <span class="case-card__metric">Firma jako k&oacute;d</span>
+          </div>
+          <h3 class="case-card__title">Digit&aacute;ln&iacute; otisk firmy v Markdownu</h3>
+          <p class="case-card__text">Firemn&iacute; procesy, znalosti a strategie v MD souborech &mdash; čiteln&eacute; lidmi i AI. Agenti nahrazuj&iacute; č&aacute;sti procesů.</p>
+          <div class="case-card__tools">
+            <span class="tool-tag">Markdown</span>
+            <span class="tool-tag">Git</span>
+            <span class="tool-tag">Obsidian</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- N&aacute;stroje -->
+  <section class="section section--alt" id="nastroje">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">N&aacute;strojov&aacute; mapa</span>
+        <h2 class="section__title">Co funguje teď</h2>
+        <p class="section__desc">Kur&aacute;torsk&yacute; přehled n&aacute;strojů, kter&eacute; komunita aktivně použ&iacute;v&aacute;.</p>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-category">
+          <h3 class="tool-category__title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            K&oacute;dovac&iacute; asistenti
+          </h3>
+          <div class="tool-list">
+            <div class="tool-item">
+              <span class="tool-item__name">Cursor</span>
+              <span class="tool-item__desc">AI-first IDE, Composer mode</span>
+            </div>
+            <div class="tool-item">
+              <span class="tool-item__name">Claude Code</span>
+              <span class="tool-item__desc">CLI agent pro v&yacute;voj</span>
+            </div>
+            <div class="tool-item">
+              <span class="tool-item__name">GitHub Copilot</span>
+              <span class="tool-item__desc">Inline sugesce, chat</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-category">
+          <h3 class="tool-category__title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            LLM modely
+          </h3>
+          <div class="tool-list">
+            <div class="tool-item">
+              <span class="tool-item__name">Claude (Sonnet/Opus)</span>
+              <span class="tool-item__desc">K&oacute;d, anal&yacute;za, agenti</span>
+            </div>
+            <div class="tool-item">
+              <span class="tool-item__name">GPT-4</span>
+              <span class="tool-item__desc">Univerz&aacute;ln&iacute; asistent</span>
+            </div>
+            <div class="tool-item">
+              <span class="tool-item__name">Gemini</span>
+              <span class="tool-item__desc">Google ekosyst&eacute;m</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-category">
+          <h3 class="tool-category__title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Lok&aacute;ln&iacute; &amp; bezpečn&eacute;
+          </h3>
+          <div class="tool-list">
+            <div class="tool-item">
+              <span class="tool-item__name">Mistral</span>
+              <span class="tool-item__desc">On-prem, EU compliance</span>
+            </div>
+            <div class="tool-item">
+              <span class="tool-item__name">DeepSeek</span>
+              <span class="tool-item__desc">Sandbox testov&aacute;n&iacute;</span>
+            </div>
+            <div class="tool-item">
+              <span class="tool-item__name">NotebookLM</span>
+              <span class="tool-item__desc">Kontext ze sv&eacute;ho zdroje</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-category">
+          <h3 class="tool-category__title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Produktivita &amp; automatizace
+          </h3>
+          <div class="tool-list">
+            <div class="tool-item">
+              <span class="tool-item__name">Copilot Studio</span>
+              <span class="tool-item__desc">M365 automatizace</span>
+            </div>
+            <div class="tool-item">
+              <span class="tool-item__name">Notion + AI</span>
+              <span class="tool-item__desc">Znalostní báze</span>
+            </div>
+            <div class="tool-item">
+              <span class="tool-item__name">MCP</span>
+              <span class="tool-item__desc">Nervov&yacute; syst&eacute;m agentů</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Governance -->
+  <section class="section" id="governance">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Governance &amp; bezpečnost</span>
+        <h2 class="section__title">Bezpečně, lok&aacute;lně, česky</h2>
+        <p class="section__desc">AI nen&iacute; jen o n&aacute;stroj&iacute;ch &mdash; je o důvěře, kontrole a odpovědnosti.</p>
+      </div>
+
+      <div class="governance-grid">
+        <div class="governance-card">
+          <div class="governance-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Sandbox &amp; on-prem</h3>
+          <p>Lok&aacute;ln&iacute; modely (Mistral, DeepSeek) pro citliv&aacute; data. Sandbox prostřed&iacute; pro testov&aacute;n&iacute; agentů bez rizika.</p>
+        </div>
+        <div class="governance-card">
+          <div class="governance-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>E-proof governance</h3>
+          <p>Agent sm&iacute; použ&iacute;vat pouze dokumenty s ověřen&yacute;m statusem. Kur&aacute;tor a komise ověřuj&iacute; kvalitu.</p>
+        </div>
+        <div class="governance-card">
+          <div class="governance-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Token management</h3>
+          <p>Selektivn&iacute; kontext pro &uacute;sporu tokenů. Optimalizace n&aacute;kladů bez ztr&aacute;ty kvality.</p>
+        </div>
+        <div class="governance-card">
+          <div class="governance-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>EU compliance</h3>
+          <p>Tipy pro AI Act, GDPR a data compliance. Sd&iacute;l&iacute;me zkušenosti z korporátn&iacute;ch rolloutů.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Digit&aacute;ln&iacute; otisk -->
+  <section class="section section--dark" id="digitalni-otisk">
+    <div class="container">
+      <div class="otisk-layout">
+        <div class="otisk-content">
+          <span class="section__tag">Digit&aacute;ln&iacute; otisk firmy</span>
+          <h2 class="section__title section__title--light">Firma jako k&oacute;d</h2>
+          <p class="otisk-text">
+            Firemn&iacute; procesy, znalosti a strategie v Markdown souborech &mdash;
+            čiteln&eacute; lidmi i AI. Agenti nahrazuj&iacute; č&aacute;sti procesů,
+            monitoruj&iacute; shodu a generuj&iacute; v&yacute;stupy.
+          </p>
+          <ul class="otisk-benefits">
+            <li>Verzovan&eacute; přes Git &mdash; kompletn&iacute; historie změn</li>
+            <li>Čiteln&eacute; pro lidi i AI agenty</li>
+            <li>Šablony pro procesy, nabídky, governance</li>
+            <li>Agentní přístup nad interní dokumentací</li>
+          </ul>
+          <a href="#pripoj-se" class="btn btn--primary">Chci šablony</a>
+        </div>
+        <div class="otisk-code">
+<pre><code><span class="code-comment"># context/company/about.md</span>
+<span class="code-key">---</span>
+<span class="code-key">title:</span> <span class="code-string">"O firme"</span>
+<span class="code-key">type:</span> knowledge
+<span class="code-key">status:</span> <span class="code-value">approved</span>
+<span class="code-key">version:</span> <span class="code-number">1.3</span>
+<span class="code-key">---</span>
+
+<span class="code-comment"># Sensio.cz s.r.o.</span>
+
+Software, AI konzultace,
+3D tisk a inovace.
+
+<span class="code-comment">## Hodnoty</span>
+- Praktičnost nad teori&iacute;
+- Transparentnost
+- Technologick&aacute; odvaha</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lid&eacute; -->
+  <section class="section" id="lide">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Lid&eacute; komunity</span>
+        <h2 class="section__title">Kdo za t&iacute;m stoj&iacute;</h2>
+        <p class="section__desc">Organizátoři, facilitátoři a ambasadoři z cel&eacute;ho Česka.</p>
+      </div>
+
+      <div class="people-grid">
+        <div class="person-card">
+          <div class="person-card__avatar">Z</div>
+          <h3 class="person-card__name">Zuzka</h3>
+          <p class="person-card__role">Olomouc / ICKK</p>
+          <p class="person-card__desc">Iniciátorka olomouck&eacute; větve. Bezbarierov&eacute; lok&aacute;ln&iacute; setk&aacute;v&aacute;n&iacute; s podporou Inovačn&iacute;ho centra Olomouck&eacute;ho kraje.</p>
+        </div>
+        <div class="person-card">
+          <div class="person-card__avatar">H</div>
+          <h3 class="person-card__name">Honza</h3>
+          <p class="person-card__role">Sensio / Agentní workflow</p>
+          <p class="person-card__desc">Hnac&iacute; motor agentn&iacute;ch workflow. Firma jako k&oacute;d, MCP konektory, governance v praxi.</p>
+        </div>
+        <div class="person-card">
+          <div class="person-card__avatar">M</div>
+          <h3 class="person-card__name">Matouš</h3>
+          <p class="person-card__role">Kur&aacute;tor</p>
+          <p class="person-card__desc">Kur&aacute;torsk&eacute; přehledy n&aacute;strojů a trendů. &bdquo;Co funguje teď&ldquo; v rychle se měn&iacute;c&iacute;m ekosystemu.</p>
+        </div>
+        <div class="person-card">
+          <div class="person-card__avatar">+</div>
+          <h3 class="person-card__name">A dalš&iacute;...</h3>
+          <p class="person-card__role">Praha, Ostrava, cel&eacute; Česko</p>
+          <p class="person-card__desc">Jirka, Kuba, Tom&aacute;š, Zeno, Vojta, Pavla, Zbyňa a mnoho dalš&iacute;ch. Přidej se!</p>
+        </div>
+      </div>
+
+      <div class="partners">
+        <span class="partners__label">Partneři a podpora:</span>
+        <span class="partners__item">Inovačn&iacute; centrum Olomouck&eacute;ho kraje (ICKK)</span>
+        <span class="partners__sep">&bull;</span>
+        <span class="partners__item">Envelopa Hub</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--alt" id="faq">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">FAQ</span>
+        <h2 class="section__title">Často kladen&eacute; ot&aacute;zky</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-item__question">Jak se můžu přidat?</summary>
+          <div class="faq-item__answer">
+            <p>Připoj se do naš&iacute; komunikačn&iacute; skupiny, vyplň onboarding formul&aacute;ř a přijď na nejbliž&scaron;&iacute; meetup. Ž&aacute;dn&eacute; formality &mdash; stač&iacute; př&iacute;jit a zapojit se.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Mus&iacute;m b&yacute;t pokročil&yacute;?</summary>
+          <div class="faq-item__answer">
+            <p>Vůbec ne. M&aacute;me mix zač&aacute;tečn&iacute;ků a pokročil&yacute;ch. Setk&aacute;n&iacute; jsou safe space pro jak&eacute;koliv dotazy. Speed dating a hnízda umožňuj&iacute; najít si svou &uacute;roveň.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Jak navrhnout t&eacute;ma nebo demo?</summary>
+          <div class="faq-item__answer">
+            <p>Napiš do komunikačn&iacute; skupiny nebo vyplň formul&aacute;ř. Demo bloky jsou 10&ndash;15 minut &mdash; stač&iacute; uk&aacute;zat, na čem pracuješ, ž&aacute;dn&eacute; slidy nutné.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Jak dělat levn&eacute; automatizace?</summary>
+          <div class="faq-item__answer">
+            <p>Skripty (Apps Script, Python) m&iacute;sto drah&yacute;ch integr&aacute;torů (Make, Zapier). Kombinace AI a &bdquo;tvrd&eacute;&ldquo; automatizace tam, kde d&aacute;v&aacute; smysl. Sd&iacute;l&iacute;me konkr&eacute;tn&iacute; postupy.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Kdy volit skript vs. LLM?</summary>
+          <div class="faq-item__answer">
+            <p>Pravidlo: pokud &uacute;loha m&aacute; jasn&aacute; pravidla a strukturovan&yacute; vstup, použ&iacute;j skript. LLM nasaď tam, kde potřebuješ porozuměn&iacute; kontextu, generov&aacute;n&iacute; textu nebo flexibiln&iacute; rozhodov&aacute;n&iacute;.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Jak zabr&aacute;nit halucinac&iacute;m?</summary>
+          <div class="faq-item__answer">
+            <p>QA vrstvy (&bdquo;kvalit&aacute;ř&ldquo;, &bdquo;context guardian&ldquo;), e-proof governance (agent použ&iacute;v&aacute; jen ověřen&eacute; dokumenty), sandbox testov&aacute;n&iacute; a lidsk&yacute; dohled v kritick&yacute;ch kroc&iacute;ch.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Jsou z akc&iacute; z&aacute;znamy?</summary>
+          <div class="faq-item__answer">
+            <p>Hn&iacute;zda maj&iacute; nahr&aacute;vače, v&yacute;stupy sd&iacute;l&iacute;me jako &bdquo;v&yacute;cucy&ldquo; v komunikačn&iacute; skupině. Postupně budujeme archiv materi&aacute;lů.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Připoj se -->
+  <section class="section section--cta" id="pripoj-se">
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="cta-title">Připoj se ke komunitě</h2>
+        <p class="cta-subtitle">M&eacute;ně hype, v&iacute;c praxe. Sd&iacute;lej, uč se, propojuj se.</p>
+
+        <div class="cta-actions">
+          <div class="cta-card">
+            <div class="cta-card__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Připoj se do skupiny</h3>
+            <p>Zvol si kan&aacute;l &mdash; WhatsApp, Discord nebo LinkedIn &mdash; a představ se.</p>
+            <a href="#" class="btn btn--primary btn--sm">Chci se připojit</a>
+          </div>
+          <div class="cta-card">
+            <div class="cta-card__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>Přijď na meetup</h3>
+            <p>Sleduj kalend&aacute;ř akc&iacute; a zaregistruj se na dalš&iacute; setk&aacute;n&iacute;.</p>
+            <a href="#" class="btn btn--outline btn--sm">Bl&iacute;ž&iacute; se term&iacute;ny</a>
+          </div>
+          <div class="cta-card">
+            <div class="cta-card__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3>Navrhni demo</h3>
+            <p>M&aacute;š use-case? Připrav 10&ndash;15 minutov&eacute; demo a ukaž komunitě, co funguje.</p>
+            <a href="#" class="btn btn--outline btn--sm">Nab&iacute;dnu demo</a>
+          </div>
+        </div>
+
+        <div class="newsletter-box">
+          <h3>Newsletter s v&yacute;cucem z akc&iacute;</h3>
+          <p>Kur&aacute;torsk&eacute; novinky, shrnut&iacute; z meetupů a tipy z komunity. Ž&aacute;dn&yacute; spam.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('.newsletter-form__btn').textContent = 'Odesl&aacute;no!'; this.querySelector('.newsletter-form__btn').disabled = true;">
+            <input type="email" placeholder="vas@email.cz" class="newsletter-form__input" required>
+            <button type="submit" class="btn btn--primary newsletter-form__btn">Odebírat</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__content">
+        <div class="footer__brand">
+          <span class="footer__logo">AI je OK</span>
+          <p class="footer__tagline">M&eacute;ně hype, v&iacute;c praxe.<br>Lok&aacute;lně, bezpečně, spolu.</p>
+        </div>
+        <div class="footer__links">
+          <div class="footer__col">
+            <h4>Komunita</h4>
+            <a href="#o-nas">O n&aacute;s</a>
+            <a href="#jak-to-funguje">Jak to funguje</a>
+            <a href="#lide">Lid&eacute;</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div class="footer__col">
+            <h4>Obsah</h4>
+            <a href="#use-casy">Use-casy</a>
+            <a href="#nastroje">N&aacute;stroje</a>
+            <a href="#governance">Governance</a>
+            <a href="#digitalni-otisk">Digit&aacute;ln&iacute; otisk</a>
+          </div>
+          <div class="footer__col">
+            <h4>Propojit se</h4>
+            <a href="#pripoj-se">Připoj se</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>AI je OK &copy; 2026 &mdash; Komunita praktick&eacute; AI pro Česko</p>
+        <p class="footer__cities">Ostrava &bull; Olomouc &bull; Praha</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
