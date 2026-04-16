@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business as Code – Prague Gen AI Meetup</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --r-background-color: #050403;
+      --r-main-font: 'DM Sans', system-ui, sans-serif;
+      --r-main-font-size: 48px;
+      --r-main-color: #e7e5e4;
+      --r-heading-font: 'Libre Baskerville', Georgia, serif;
+      --r-heading-color: #ffffff;
+      --r-heading-text-transform: none;
+      --r-heading-letter-spacing: -0.02em;
+      --r-link-color: #d4a853;
+      --r-link-color-hover: #c4952e;
+      --r-selection-background-color: rgba(212, 168, 83, 0.3);
+      --accent: #d4a853;
+      --green: #04a875;
+      --red: #dc2626;
+    }
+
+    .reveal .slides section { text-align: center; }
+    .reveal h1 { font-size: 3.4em; line-height: 1.1; font-weight: 400; text-shadow: 0 4px 40px rgba(0,0,0,0.8), 0 1px 3px rgba(0,0,0,0.9); }
+    .reveal h2 { font-size: 2.4em; line-height: 1.15; font-weight: 400; text-shadow: 0 4px 40px rgba(0,0,0,0.8), 0 1px 3px rgba(0,0,0,0.9); }
+    .reveal h3 { font-size: 1.6em; font-family: var(--r-main-font); font-weight: 600; color: var(--accent); text-shadow: 0 2px 20px rgba(0,0,0,0.8); }
+    .reveal p { font-weight: 300; line-height: 1.6; text-shadow: 0 2px 20px rgba(0,0,0,0.8); }
+    .reveal .accent { color: var(--accent); }
+
+    .img-slide { background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .img-slide::before { content: ''; position: absolute; inset: 0; background: rgba(5, 4, 3, 0.55); z-index: 0; }
+    .img-slide > * { position: relative; z-index: 1; }
+
+    body::before { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 256px; }
+
+    .story-after { color: var(--green); font-size: 3em; font-family: var(--r-heading-font); text-shadow: 0 2px 20px rgba(0,0,0,0.8); }
+    .story-arrow { font-size: 1.5em; color: var(--accent); margin: 0 0.3em; text-shadow: 0 2px 20px rgba(0,0,0,0.8); }
+
+    .domain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; text-align: left; font-size: 0.8em; }
+    .domain-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 14px 18px; }
+    .domain-card code { font-size: 1.1em; font-weight: 600; }
+    .domain-card p { font-size: 0.9em; opacity: 0.5; margin-top: 4px; text-shadow: none; }
+
+    .yaml-block { background: #171717; border-radius: 8px; padding: 20px 28px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.55em; line-height: 2; text-align: left; display: inline-block; text-shadow: none; }
+    .yaml-block .key { color: var(--accent); }
+    .yaml-block .val { color: #6ee7b7; }
+    .yaml-block .comment { color: #525252; font-style: italic; }
+
+    .lifecycle { display: flex; align-items: center; justify-content: center; gap: 0.5em; font-size: 0.7em; margin-top: 0.8em; }
+    .lifecycle-step { padding: 6px 18px; border-radius: 100px; font-weight: 500; }
+    .lifecycle-arrow { color: rgba(255,255,255,0.3); }
+
+    .benefits-grid { display: grid; grid-template-columns: 1fr; gap: 0; text-align: left; font-size: 0.85em; text-shadow: none; max-width: 900px; margin: 0.8em auto 0; }
+    .benefit-row { display: flex; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .benefit-name { color: var(--accent); font-weight: 600; min-width: 260px; font-size: 1.15em; }
+    .benefit-desc { color: rgba(255,255,255,0.75); }
+
+    .tier-list { font-size: 1em; text-shadow: none; }
+    .tier-item { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .tier-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+    .tier-name { font-weight: 600; min-width: 160px; font-size: 1.2em; }
+    .tier-desc { opacity: 0.55; }
+
+    .question-list { text-align: left; text-shadow: none; max-width: 900px; margin: 1em auto 0; }
+    .question-item { padding: 18px 24px; border-radius: 10px; background: rgba(255,255,255,0.03); margin-bottom: 14px; display: flex; gap: 16px; align-items: flex-start; }
+    .question-item .q-dot { width: 6px; min-width: 6px; height: 6px; border-radius: 50%; margin-top: 10px; }
+    .question-item h4 { font-size: 1.1em; margin-bottom: 4px; font-family: var(--r-main-font); font-weight: 600; }
+    .question-item p { opacity: 0.6; line-height: 1.5; font-size: 0.85em; }
+
+    .layers-diagram { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 1em; }
+    .layer-box { width: 850px; padding: 18px 40px; border-radius: 12px; text-align: center; position: relative; }
+    .layer-box h4 { font-family: var(--r-heading-font); font-size: 1.35em; margin-bottom: 4px; text-shadow: none; }
+    .layer-box p { font-size: 0.7em; opacity: 0.7; text-shadow: none; line-height: 1.4; }
+    .layer-arrow { font-size: 1.2em; color: rgba(255,255,255,0.2); line-height: 0.8; }
+    .layer-top { background: rgba(212,168,83,0.12); border: 1px solid rgba(212,168,83,0.3); }
+    .layer-top h4 { color: var(--accent); }
+    .layer-mid { background: rgba(4,168,117,0.1); border: 2px solid rgba(4,168,117,0.4); }
+    .layer-mid h4 { color: var(--green); }
+    .layer-bot { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); }
+    .layer-bot h4 { color: rgba(255,255,255,0.6); }
+
+    .agent-flow { display: flex; align-items: center; justify-content: center; gap: 0; margin-top: 1.5em; flex-wrap: wrap; font-size: 0.8em; }
+    .agent-step { padding: 20px 28px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); text-shadow: none; max-width: 220px; text-align: center; }
+    .agent-step strong { display: block; color: var(--accent); margin-bottom: 4px; font-size: 1.15em; }
+    .agent-arrow { padding: 0 16px; color: var(--accent); font-size: 1.8em; }
+
+    .git-icons { display: flex; justify-content: center; gap: 3em; margin-top: 2em; opacity: 0.6; }
+    .git-icon { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 0.9em; }
+    .git-icon svg { width: 120px; height: 120px; }
+
+    /* ═══ Break overlay ═══ */
+    #break-overlay {
+      display: none; position: fixed; inset: 0; z-index: 50000;
+      background: var(--r-background-color); align-items: center; justify-content: center;
+      flex-direction: column; font-family: var(--r-main-font);
+    }
+    #break-overlay .break-timer {
+      font-size: 12vw; font-weight: 300; color: var(--accent);
+      font-variant-numeric: tabular-nums; letter-spacing: 0.05em;
+    }
+    #break-overlay .break-label {
+      font-size: 2.5vw; text-transform: uppercase; letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.3); margin-bottom: 2vh;
+    }
+    #break-overlay canvas { position: absolute; inset: 0; z-index: -1; }
+
+    /* ═══ Presenter badge ═══ */
+    #presenter-badge {
+      display: none; position: fixed; top: 12px; right: 16px; z-index: 60000;
+      background: var(--accent); color: #050403; font-size: 13px; font-weight: 600;
+      padding: 4px 12px; border-radius: 4px; font-family: var(--r-main-font);
+    }
+
+    /* ═══ Viewer lock indicator ═══ */
+    #viewer-badge {
+      display: none; position: fixed; top: 12px; right: 16px; z-index: 60000;
+      background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); font-size: 13px;
+      padding: 4px 12px; border-radius: 4px; font-family: var(--r-main-font);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Break overlay -->
+<div id="break-overlay">
+  <canvas id="break-canvas"></canvas>
+  <div class="break-label">Přestávka</div>
+  <div class="break-timer" id="break-timer-display">10:00</div>
+</div>
+
+<!-- Role badges -->
+<div id="presenter-badge">PRESENTER</div>
+<div id="viewer-badge">SYNCED</div>
+
+<!-- Language switcher -->
+<div style="position: fixed; bottom: 12px; left: 16px; z-index: 100; font-size: 14px; font-family: 'DM Sans', sans-serif;">
+  <span style="color: var(--accent); font-weight: 600;">CZ</span>
+</div>
+
+  <div class="reveal">
+    <div class="slides">
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- BEAT 1: BUS FACTOR (1 min)                    -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section>
+  <h1><span class="accent">Business</span> as Code</h1>
+  <p style="font-size: 1.1em; opacity: 0.6; margin-top: 0.8em;">Renesance práce</p>
+  <div style="margin-top: 2.5em;">
+    <p style="font-size: 0.8em; opacity: 0.5;">Jan Tobolík</p>
+    <p style="font-size: 0.65em; opacity: 0.35;">CEO Sensio.cz · Co-architekt platformy Kryton · Business as Code</p>
+  </div>
+  <aside class="notes"><b>"Ahoj, jsem Honza. Vedu firmu Sensio a pomáháme firmám implementovat AI v rámci komunity UměláInteligence.cz. Dneska vám ukážu, co jsme udělali sami sobě."</b></aside>
+</section>
+
+<section>
+  <h1>Noční můra každého majitele:</h1>
+  <aside class="notes"><span style="color:#999;font-size:0.85em;">⏸ Pauza. Nechej lidi přemýšlet, jakou.</span></aside>
+</section>
+
+<section class="img-slide" data-background-image="images/vypoved-na-stole-1.jpeg" data-background-opacity="0.35">
+  <h2 style="margin-top: 0.5em;">
+    Klíčový člověk položí<br><span class="accent">Výpověď.pdf</span> na stůl.
+  </h2>
+  <aside class="notes"><span style="color:#999;font-size:0.85em;">⏸ Pauza. Každý majitel v sále to zná.</span><br><b>"A s ním odejde všechno, co věděl. Procesy, kontakty, know-how."</b></aside>
+</section>
+
+<section>
+  <div id="video-container" style="position: relative; display: inline-block; width: 100%; max-height: 90vh; background: #000;" ondblclick="this.requestFullscreen()">
+    <video id="vyplaty-video" src="images/vyplaty.mp4" data-autoplay controls style="width: 100%; height: 100%; object-fit: contain; cursor: pointer;"></video>
+    <div id="subtitle-overlay" style="position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 56px; padding: 16px 40px; border-radius: 8px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.15s; max-width: 85%; line-height: 1.4; z-index: 10;"></div>
+  </div>
+  <aside class="notes"><span style="color:#999;font-size:0.85em;">🖱 Pustit video (20s). Anglické titulky se zobrazí automaticky.</span><br><b>"A tohle byly moje osobní výplaty. Každý konec měsíce. Kolegyně odešla do důchodu – 10 let zpracovávala mzdy. Vše v hlavě."</b></aside>
+</section>
+
+<section>
+  <h2>75 směrnic a metodických pokynů.</h2>
+  <p class="fragment fade-in" style="font-size: 1.2em; margin-top: 0.8em; opacity: 0.7;">
+    Google Disk. Repozitáře s kódem. Digitalizace? <span class="accent">Ano.</span>
+  </p>
+  <h2 class="fragment fade-in" style="margin-top: 0.8em;">Ale kdo to <span class="accent">propojí</span>?</h2>
+  <h2 class="fragment fade-in">Kdo to <span class="accent">čte</span>?</h2>
+  <h2 class="fragment fade-in">Kdo podle toho <span class="accent">jedná</span>?</h2>
+  <aside class="notes"><b>"Nebyli jsme pankoví. Měli jsme 75 směrnic. Ale byly to mrtvé dokumenty. Nikdo je nečetl. AI je nečetla."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- BEAT 2: ZNALOSTI VŠUDE A NIKDE (1 min)        -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section class="img-slide" data-background-image="images/05-scattered-tools.jpg" data-background-opacity="0.3">
+  <h2>Kde žijí znalosti vaší firmy?</h2>
+  <div style="display: flex; justify-content: center; gap: 2em; margin-top: 1.5em; flex-wrap: wrap; font-size: 1.4em; opacity: 0.7;">
+    <span class="fragment fade-in">E-maily</span>
+    <span class="fragment fade-in">Slack</span>
+    <span class="fragment fade-in">Dokumenty</span>
+    <span class="fragment fade-in" style="color: var(--accent); opacity: 1;">Hlavy lidí</span>
+  </div>
+  <h2 class="fragment fade-in" style="margin-top: 1em;">
+    Všude. A zároveň <span class="accent">nikde</span>.
+  </h2>
+  <aside class="notes"><b>"Hlavy lidí, maily, Slack, dokumenty. Všude a zároveň nikde. Když někdo odejde, jeho know-how odejde s ním."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- BEAT 3: DIGITÁLNÍ OTISK FIRMY (1 min)         -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section class="img-slide" data-background-image="images/15-fingerprint.jpg" data-background-opacity="0.3">
+  <h1>Digitální otisk<br><span class="accent">firmy</span></h1>
+  <p class="fragment fade-in" style="font-size: 1.1em; margin-top: 1em; opacity: 0.8;">
+    Procesy. Znalosti. Rozhodování. Způsob práce.
+  </p>
+  <h2 class="fragment fade-in" style="margin-top: 0.8em;">
+    Co kdybychom ho <span class="accent">zakódovali</span>?
+  </h2>
+  <aside class="notes"><b>"Každá firma má svůj digitální otisk – to jak funguje, jak prodává, jak rozhoduje. Jen ho nemá nikde zakódovaný. Co kdybychom to změnili?"</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- BEAT 4: MD + YAML = EXECUTABLE KNOWLEDGE      -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section>
+  <h3>Řešení</h3>
+  <h2>Markdown</h2>
+  <p class="fragment fade-in" style="font-size: 1em; margin-top: 0.8em; opacity: 0.7;">
+    Formát čitelný pro lidi i pro AI.
+  </p>
+  <div class="fragment fade-in" style="margin-top: 1em;">
+    <div class="yaml-block" style="font-size: 0.5em;">
+      <div><span class="val"># Discovery Call Framework</span></div>
+      <div style="opacity: 0.5;">&nbsp;</div>
+      <div><span class="val">## Cíl</span></div>
+      <div>Zjistit, zda je klient vhodný pro spolupráci.</div>
+      <div style="opacity: 0.5;">&nbsp;</div>
+      <div><span class="val">## Postup</span></div>
+      <div>1. Představení firmy</div>
+      <div>2. Identifikace problému</div>
+      <div>3. Návrh řešení</div>
+    </div>
+  </div>
+  <aside class="notes"><b>"Markdown zná každý vývojář. Je to formát, který čte člověk – a zároveň ho snadno zpracuje AI agent."</b></aside>
+</section>
+
+<section>
+  <h2>Markdown</h2>
+  <h2 style="margin-top: 0.3em;">+ <span class="accent">YAML frontmatter</span></h2>
+  <p class="fragment fade-in" style="font-size: 1.1em; margin-top: 0.8em; opacity: 0.7;">
+    Markdown čte člověk. Frontmatter čte stroj.<br>
+    Dohromady = <span class="accent">executable knowledge</span>.
+  </p>
+  <aside class="notes"><b>"A YAML frontmatter z něj udělá executable knowledge. Frontmatter je metadata – agent ví co to je, jestli tomu věřit, kdo za to zodpovídá. Aniž by četl celý dokument."</b></aside>
+</section>
+
+<section>
+  <h3>YAML frontmatter = každý dokument má svůj pas</h3>
+  <div class="fragment fade-in" style="margin-top: 0.8em;">
+    <div class="yaml-block">
+      <div><span class="comment">---</span></div>
+      <div><span class="key">title:</span> <span class="val">"Discovery Call Framework"</span></div>
+      <div><span class="key">type:</span> <span class="val">process</span></div>
+      <div><span class="key">status:</span> <span class="val">approved</span></div>
+      <div><span class="key">version:</span> <span class="val">"1.2"</span></div>
+      <div><span class="key">owner:</span> <span class="val">"Jan Tobolík"</span></div>
+      <div><span class="key">domain:</span> <span class="val">sales</span></div>
+      <div><span class="comment">---</span></div>
+    </div>
+  </div>
+  <div class="lifecycle fragment fade-in">
+    <span class="lifecycle-step" style="background: #3a3a3a; color: #999;">draft</span>
+    <span class="lifecycle-arrow">→</span>
+    <span class="lifecycle-step" style="background: rgba(217,119,6,0.2); color: #d97706;">review</span>
+    <span class="lifecycle-arrow">→</span>
+    <span class="lifecycle-step" style="background: rgba(4,168,117,0.2); color: var(--green);">approved</span>
+    <span class="lifecycle-arrow">→</span>
+    <span class="lifecycle-step" style="background: #2a2a2a; color: #666;">archived</span>
+  </div>
+  <p class="fragment fade-in" style="font-size: 0.7em; margin-top: 1em; color: var(--accent);">
+    AI agent dostane instrukci: pouze <strong>approved</strong> dokumenty jsou pravda.
+  </p>
+  <aside class="notes"><b>"YAML frontmatter. Jako package.json pro každý firemní dokument. Identita, vlastník, stav, verze. Agent ví, čemu věřit."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- BEAT 5: GIT JAKO PLATFORMA (1.5 min)          -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section>
+  <h3>Kam to dát?</h3>
+  <aside class="notes"><span style="color:#999;font-size:0.85em;">⏸ Dramatická pauza.</span></aside>
+</section>
+
+<section>
+  <h1 class="fragment fade-in">Do <span class="accent">Gitu</span>!</h1>
+  <div class="git-icons fragment fade-in">
+    <div class="git-icon">
+      <svg viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z" fill="#e7e5e4"/></svg>
+      <span>GitHub</span>
+    </div>
+    <div class="git-icon">
+      <svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg"><path d="M346.6 181.1L198.9 33.4c-8-8-20.9-8-28.9 0l-30.7 30.7 38.9 38.9c9-3.1 19.4-.9 26.6 6.3 7.3 7.3 9.4 17.8 6.2 26.9l37.5 37.5c9-3.2 19.6-1.1 26.9 6.2 10.2 10.2 10.2 26.8 0 37s-26.8 10.2-37 0c-7.7-7.7-9.6-19-5.7-28.5l-35-35-.1 92.1c2.5 1.2 4.8 2.9 6.8 4.9 10.2 10.2 10.2 26.8 0 37s-26.8 10.2-37 0-10.2-26.8 0-37c2.5-2.5 5.3-4.3 8.4-5.6V163.4c-3.1-1.2-5.9-3.1-8.4-5.6-7.8-7.8-9.6-19.2-5.5-28.7L123 90.2 33.4 179.8c-8 8-8 20.9 0 28.9l147.7 147.7c8 8 20.9 8 28.9 0l136.6-136.4c8-8 8-20.9 0-28.9z" fill="#e7e5e4"/></svg>
+      <span>Git</span>
+    </div>
+    <div class="git-icon">
+      <svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg"><path d="M190 0C85.1 0 0 85.1 0 190s85.1 190 190 190 190-85.1 190-190S294.9 0 190 0zm96.7 162.8L207.3 299c-4.2 6.5-13.3 6.5-17.4 0l-79.5-136.2c-4.2-6.5 1-14.8 8.7-14.8h159c7.7 0 12.8 8.3 8.6 14.8z" fill="#e7e5e4"/></svg>
+      <span>GitLab</span>
+    </div>
+  </div>
+  <aside class="notes"><b>"Kam dát digitální otisk firmy? Do Gitu! GitHub, GitLab – nástroje, které už znáte."</b></aside>
+</section>
+
+<section>
+  <h3>Co dostanete od Gitu zadarmo</h3>
+  <div class="benefits-grid" style="margin-top: 1em;">
+    <div class="benefit-row fragment fade-in"><span class="benefit-name">Verzování</span><span class="benefit-desc">Každá změna procesu zaznamenaná – kdo, kdy, proč.</span></div>
+    <div class="benefit-row fragment fade-in"><span class="benefit-name">Audit trail</span><span class="benefit-desc">Kompletní historie. Regulátor se ptá? <code style="color:var(--green);">git log</code>.</span></div>
+    <div class="benefit-row fragment fade-in"><span class="benefit-name">Code review</span><span class="benefit-desc">Každá změna procesu jde přes review. Někdo to schválí.</span></div>
+    <div class="benefit-row fragment fade-in"><span class="benefit-name">Branching</span><span class="benefit-desc">Staging pro firmu – otestujte změnu, než ji nasadíte na lidi.</span></div>
+    <div class="benefit-row fragment fade-in"><span class="benefit-name">Rollback</span><span class="benefit-desc">Nový proces nefunguje? <code style="color:var(--green);">git revert</code>. Sekundu.</span></div>
+    <div class="benefit-row fragment fade-in"><span class="benefit-name">Single source of truth</span><span class="benefit-desc">Žádné "která verze je aktuální?" Jedna. V main branchi.</span></div>
+  </div>
+  <aside class="notes"><b>"15 let praxe ze softwarového inženýrství, aplikované na provoz firmy. Všechno zadarmo."</b></aside>
+</section>
+
+<section class="img-slide" data-background-image="images/14-evolution.jpg" data-background-opacity="0.25">
+  <div style="display: flex; justify-content: center; align-items: center; gap: 3em;">
+    <div class="fragment fade-in" data-fragment-index="1" style="text-align: center; flex: 1;">
+      <p style="font-size: 1.3em; opacity: 0.5;">2005</p>
+      <p class="fragment fade-in" data-fragment-index="2" style="font-size: 1.6em;">Ruční servery</p>
+      <p class="fragment fade-in" data-fragment-index="3" style="color: var(--accent); font-size: 1.3em;">→ Infrastructure as Code</p>
+    </div>
+    <div class="fragment fade-in" data-fragment-index="4" style="font-size: 4em; color: var(--accent);">=</div>
+    <div class="fragment fade-in" data-fragment-index="5" style="text-align: center; flex: 1;">
+      <p style="font-size: 1.3em; opacity: 0.5;">2025</p>
+      <p class="fragment fade-in" data-fragment-index="6" style="font-size: 1.6em;">Ruční procesy</p>
+      <p class="fragment fade-in" data-fragment-index="7" style="color: var(--accent); font-size: 1.3em;">→ Business as Code</p>
+    </div>
+  </div>
+  <aside class="notes"><b>"Vývojáři to pochopili před 20 lety. Stejný pattern, jiná doména."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- BEAT 6: BUSINESS AS CODE REVEAL (0.5 min)     -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section>
+  <h2 id="doc-label" style="transition: all 0.5s ease;">Dokumentace.</h2>
+  <h1 class="fragment fade-in" style="margin-top: 0.3em;">Operační systém <span class="accent">firmy</span>.</h1>
+  <aside class="notes"><b>"Tohle není dokumentace."</b> 🖱 Klik – přeškrtne se. <b>"Je to operační systém firmy."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- BEAT 7: JAK TO FUNGUJE (2.5 min)              -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section>
+  <h3>Architektura</h3>
+  <div class="layers-diagram">
+    <div class="layer-box layer-top fragment fade-in" data-fragment-index="1" style="display: flex; align-items: center; gap: 28px;">
+      <div style="flex: 1;">
+        <h4>Agentic Layer</h4>
+        <p>AI agenti plánují, orchestrují, vykonávají.<br>Bez kontextu jsou jen chatboti.</p>
+      </div>
+      <div style="display: flex; gap: 20px; flex-shrink: 0;">
+        <div style="text-align: center; font-size: 0.5em;">
+          <img src="images/claude.svg" style="width: 56px; height: 56px; display: block; margin: 0 auto 8px;">
+          <div style="color: var(--accent);">Claude</div>
+        </div>
+        <div style="text-align: center; font-size: 0.5em;">
+          <img src="images/codex.svg" style="width: 56px; height: 56px; display: block; margin: 0 auto 8px;">
+          <div style="color: var(--accent);">Codex</div>
+        </div>
+      </div>
+    </div>
+    <div class="layer-arrow fragment fade-in" data-fragment-index="2">▼</div>
+    <div class="layer-box layer-mid fragment fade-in" data-fragment-index="2" style="display: flex; align-items: center; gap: 28px;">
+      <div style="flex: 1;">
+        <h4>Context Layer – bojiště</h4>
+        <p>268 souborů. 7 oblastí. 1 repozitář.<br>Kdo ovládá kontext, ovládá výstup.</p>
+      </div>
+      <div style="display: flex; gap: 20px; flex-shrink: 0;">
+        <div style="text-align: center; font-size: 0.5em;">
+          <img src="images/github.svg" style="width: 56px; height: 56px; display: block; margin: 0 auto 8px;">
+          <div style="color: var(--green);">GitHub</div>
+        </div>
+      </div>
+    </div>
+    <div class="layer-arrow fragment fade-in" data-fragment-index="3">▼</div>
+    <div class="layer-box layer-bot fragment fade-in" data-fragment-index="3" style="display: flex; align-items: center; gap: 28px;">
+      <div style="flex: 1;">
+        <h4>System of Record</h4>
+        <p>Data – kontakty, faktury, pipeline.</p>
+      </div>
+      <div style="display: flex; gap: 16px; flex-shrink: 0;">
+        <div style="text-align: center; font-size: 0.5em;">
+          <img src="images/notion.svg" style="width: 48px; height: 48px; display: block; margin: 0 auto 8px;">
+          <div style="opacity: 0.6;">Notion</div>
+        </div>
+        <div style="text-align: center; font-size: 0.5em;">
+          <img src="images/google-drive.svg" style="width: 48px; height: 48px; display: block; margin: 0 auto 8px;">
+          <div style="opacity: 0.6;">Google</div>
+        </div>
+        <div style="text-align: center; font-size: 0.5em;">
+          <img src="images/onedrive.svg" style="width: 48px; height: 48px; display: block; margin: 0 auto 8px; filter: brightness(0) invert(0.6);">
+          <div style="opacity: 0.6;">OneDrive</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><b>"Tři vrstvy."</b> 🖱 <b>"Agenti nahoře."</b> 🖱 <b>"Kontext uprostřed – to je bojiště."</b> 🖱 <b>"Data dole."</b></aside>
+</section>
+
+<section>
+  <h1>Kdo ovládá <span class="accent">kontext</span>,<br>ovládá výstup.</h1>
+  <aside class="notes"><b>"AI bez kontextu je generický chatbot. AI s kontextem vaší firmy je kolega, který zná vaše procesy, ceník, klienty."</b></aside>
+</section>
+
+<section>
+  <h3>268 souborů, 7 oblastí</h3>
+  <div class="domain-grid" style="margin-top: 1em;">
+    <div class="domain-card fragment fade-in" style="border-left: 3px solid var(--accent);"><code style="color: var(--accent);">agents/</code><p>persóny, prompty, workflow</p></div>
+    <div class="domain-card fragment fade-in" style="border-left: 3px solid #3b82f6;"><code style="color: #3b82f6;">blueprints/</code><p>architektura, integrace</p></div>
+    <div class="domain-card fragment fade-in" style="border-left: 3px solid var(--green);"><code style="color: var(--green);">context/</code><p>firma, trh, klienti, produkty</p></div>
+    <div class="domain-card fragment fade-in" style="border-left: 3px solid #9b59b6;"><code style="color: #9b59b6;">processes/</code><p>sales, delivery, finance</p></div>
+    <div class="domain-card fragment fade-in" style="border-left: 3px solid var(--red);"><code style="color: var(--red);">strategy/</code><p>vize, OKRy, ADRy</p></div>
+    <div class="domain-card fragment fade-in" style="border-left: 3px solid #2980b9;"><code style="color: #2980b9;">templates/</code><p>právní, sales, obsah</p></div>
+    <div class="domain-card fragment fade-in" style="border-left: 3px solid #6b6560;"><code style="color: #6b6560;">reference/</code><p>slovník, tech stack</p></div>
+  </div>
+  <aside class="notes"><b>"Domain-Driven Design pro firemní znalosti."</b></aside>
+</section>
+
+<section>
+  <h3>Jak agent pracuje</h3>
+  <h2>Agent nehádá – <span class="accent">čte mapu</span></h2>
+  <div class="agent-flow">
+    <div class="agent-step fragment fade-in"><strong>Dotaz</strong>"Připrav nabídku pro klienta"</div>
+    <div class="agent-arrow fragment fade-in">→</div>
+    <div class="agent-step fragment fade-in"><strong>Routing</strong>Najde správné dokumenty</div>
+    <div class="agent-arrow fragment fade-in">→</div>
+    <div class="agent-step fragment fade-in"><strong>Kontext</strong>ICP, ceník, šablona nabídky</div>
+    <div class="agent-arrow fragment fade-in">→</div>
+    <div class="agent-step fragment fade-in"><strong>Výstup</strong>Nabídka podle firemního standardu</div>
+  </div>
+  <p class="fragment fade-in" style="font-size: 0.8em; margin-top: 1.5em; opacity: 0.6;">
+    Pilot nemá checklist proto, že neumí létat. Má ho proto, aby nezapomněl.
+  </p>
+  <aside class="notes"><b>"Agent není chatbot, který hádá. Má mapu – ví kde hledat."</b></aside>
+</section>
+
+<section>
+  <h3>Governance</h3>
+  <h2>5 úrovní přístupu</h2>
+  <div style="display: flex; justify-content: center; margin-top: 1.2em;">
+    <div class="tier-list" style="text-align: left;">
+      <div class="tier-item fragment fade-in"><span class="tier-dot" style="background: var(--red);"></span><span class="tier-name">Admin</span><span class="tier-desc">Vlastník repo</span></div>
+      <div class="tier-item fragment fade-in"><span class="tier-dot" style="background: var(--accent);"></span><span class="tier-name">Governor</span><span class="tier-desc">Merge PRs</span></div>
+      <div class="tier-item fragment fade-in"><span class="tier-dot" style="background: var(--green);"></span><span class="tier-name">Contributor</span><span class="tier-desc">Push branches</span></div>
+      <div class="tier-item fragment fade-in"><span class="tier-dot" style="background: #3b82f6;"></span><span class="tier-name">Consumer</span><span class="tier-desc">Read-only</span></div>
+      <div class="tier-item fragment fade-in"><span class="tier-dot" style="background: #9b59b6;"></span><span class="tier-name">Agent (AI)</span><span class="tier-desc">Branch + PR, nikdy merge</span></div>
+    </div>
+  </div>
+  <p class="fragment fade-in" style="font-size: 0.9em; margin-top: 1.2em; color: var(--accent);">
+    AI agent je Tier 3: může vytvořit, nemůže schválit.<br>
+    <span style="opacity: 0.6;">Jako v bance – jeden člověk nemůže schválit vlastní platbu.</span>
+  </p>
+  <aside class="notes"><b>"Governance jako v softwarovém týmu."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- BEAT 8: RENESANCE PRÁCE (1 min)               -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section class="img-slide" data-background-image="images/16-operating-system.jpg" data-background-opacity="0.3">
+  <h2>Tohle není o technologii.</h2>
+  <h2 class="fragment fade-in" style="margin-top: 0.5em;">Je to o tom,</h2>
+  <h2 class="fragment fade-in"><span class="accent">jak pracujeme</span>.</h2>
+  <aside class="notes"><span style="color:#999;font-size:0.85em;">⏸ Ztišit tempo.</span></aside>
+</section>
+
+<section>
+  <h1><span class="accent">Renesance</span> práce.</h1>
+  <p class="fragment fade-in" style="font-size: 1.1em; margin-top: 1em; opacity: 0.8;">
+    Člověk rozhoduje. Stroj vykonává.
+  </p>
+  <p class="fragment fade-in" style="font-size: 1.1em; margin-top: 0.3em; color: var(--accent);">
+    Znalosti se násobí místo rozpadání.
+  </p>
+  <aside class="notes"><b>"Renesance práce. Ne nahrazení lidí. Násobení."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- BEAT 9: DŮKAZY (3 min)                        -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section>
+  <h1>A teď <span class="accent">důkazy</span>.</h1>
+  <aside class="notes"><b>"Dost filozofie. Tohle se stalo."</b></aside>
+</section>
+
+<section class="img-slide" data-background-image="images/21-payroll-result.jpg" data-background-opacity="0.25">
+  <h3>Mzdy – měsíčně</h3>
+  <div style="display: flex; justify-content: center; align-items: center; gap: 1em; margin-top: 1em;">
+    <span id="payroll-before" style="font-size: 2em; font-family: var(--r-heading-font); color: var(--r-main-color); text-shadow: 0 2px 20px rgba(0,0,0,0.8); transition: all 0.5s ease;">5–10 hodin</span>
+    <span class="story-arrow fragment fade-in" data-fragment-index="1">→</span>
+    <span class="story-after fragment fade-in" data-fragment-index="2">2 × 15 min</span>
+  </div>
+  <aside class="notes"><b>"Kolegyně odešla do důchodu. 10 let zpracovávala mzdy. Po zakódování do systému: 2×15 minut měsíčně."</b></aside>
+</section>
+
+<section class="img-slide" data-background-image="images/23-automation.jpg" data-background-opacity="0.25">
+  <h3>CRM – poznámky z hovorů</h3>
+  <div style="display: flex; justify-content: center; align-items: center; gap: 1em; margin-top: 1em;">
+    <span id="crm-before" style="font-size: 2em; font-family: var(--r-heading-font); color: var(--r-main-color); text-shadow: 0 2px 20px rgba(0,0,0,0.8); transition: all 0.5s ease;">15–20 minut</span>
+    <span class="story-arrow fragment fade-in" data-fragment-index="1">→</span>
+    <span class="story-after fragment fade-in" data-fragment-index="2">Upload nahrávky</span>
+  </div>
+  <aside class="notes"><b>"15–20 minut ručního přepisu. Teď stačí nahrát nahrávku."</b></aside>
+</section>
+
+<section>
+  <h3>Klientská nabídka</h3>
+  <div style="display: flex; justify-content: center; align-items: center; gap: 1em; margin-top: 1em;">
+    <span id="proposal-before" style="font-size: 2em; font-family: var(--r-heading-font); color: var(--r-main-color); text-shadow: 0 2px 20px rgba(0,0,0,0.8); transition: all 0.5s ease;">Hodiny ruční práce</span>
+    <span class="story-arrow fragment fade-in" data-fragment-index="1">→</span>
+    <span class="story-after fragment fade-in" data-fragment-index="2">Sekundy</span>
+  </div>
+  <p class="fragment fade-in" style="font-size: 1.1em; margin-top: 1.5em; color: var(--accent);">
+    Pojďme to ukázat <span style="font-weight: 600;">live</span>.
+  </p>
+  <aside class="notes"><b>"Agent načte profil klienta, ceník, šablonu – a teď vám to ukážu live."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- LIVE DEMO (uprostřed prezentace)              -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section data-background-color="#0a0a0a">
+  <h3>Live Demo</h3>
+  <h1><span class="accent">Cloud Kryton</span></h1>
+  <p style="opacity: 0.5; margin-top: 1em;">Zero-install. VS Code v prohlížeči. Přihlásit se a pracovat.</p>
+  <aside class="notes"><b>PŘEPNOUT DO BROWSERU. Přihlásit se, ukázat VS Code v prohlížeči – wow efekt. Pak rovnou zadat úkol. 2 minuty.</b></aside>
+</section>
+
+<section data-background-color="#0a0a0a">
+  <h3>Live Demo</h3>
+  <h1><span class="accent">Generování nabídky</span></h1>
+  <p style="opacity: 0.5; margin-top: 1em;">Agent čte kontext → ICP → ceník → šablona → výstup</p>
+  <aside class="notes"><b>V KRYTONU: "Připrav nabídku pro [firmu]". Ukázat jak agent naviguje KB. 7-10 minut.</b></aside>
+</section>
+
+<section data-background-color="#0a0a0a">
+  <h3>Bonus</h3>
+  <h1><span class="accent">Red Dwarf</span></h1>
+  <p style="opacity: 0.5; margin-top: 1em;">Admin panel pro správu uživatelů</p>
+  <aside class="notes"><b>JENOM POKUD ZBYDE ČAS. Ukázat admin panel – user management, kontejnery. 3 minuty.</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PO DEMU: ZÁVĚR                                -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section class="img-slide" data-background-image="images/zombie.webp" data-background-opacity="0.35">
+  <h2>75 mrtvých směrnic</h2>
+  <h1 class="fragment fade-in" style="margin-top: 0.3em;"><span class="accent">ožilo</span>.</h1>
+  <aside class="notes"><b>"Pamatujete těch 75 směrnic ze začátku? Agent je začal číst. A vykonávat."</b></aside>
+</section>
+
+<section class="img-slide" data-background-image="images/29-two-people.jpg" data-background-opacity="0.3">
+  <h1>Dva lidi.<br>Práce za <span class="accent">deset</span>.</h1>
+  <p style="font-size: 1.1em; margin-top: 1em;">
+    <span class="fragment fade-in" style="opacity: 0.6;">Ne rychlostí.</span>
+    <span class="fragment fade-in"><span class="accent">Kontextem.</span></span>
+  </p>
+  <aside class="notes"><b>"Ne proto, že pracujeme rychleji. Kontextem."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- BEAT 10: OTEVŘENÉ OTÁZKY + CTA (2 min)        -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section>
+  <h3>Otázky</h3>
+  <h2>Co ještě <span class="accent">nevíme</span></h2>
+  <div class="question-list" style="margin-top: 1em;">
+    <div class="question-item fragment fade-in">
+      <div class="q-dot" style="background: var(--red);"></div>
+      <div><h4 style="color: var(--red);">Security</h4><p>Kdo má přístup k repo, vidí všechno. Granulární práva na úrovni dokumentu v Gitu neexistují.</p></div>
+    </div>
+    <div class="question-item fragment fade-in">
+      <div class="q-dot" style="background: #3b82f6;"></div>
+      <div><h4 style="color: #3b82f6;">Adopce</h4><p>Markdown a Git umí IT lidé. Ale co HR? Co účetní?</p></div>
+    </div>
+    <div class="question-item fragment fade-in">
+      <div class="q-dot" style="background: var(--green);"></div>
+      <div><h4 style="color: var(--green);">Scale</h4><p>268 souborů funguje. Co 2 700?</p></div>
+    </div>
+  </div>
+  <aside class="notes"><b>"Nechci, abyste odcházeli s pocitem, že to je dokonalé. Není."</b></aside>
+</section>
+
+<section class="img-slide" data-background-image="images/01-code-abstract.jpg" data-background-opacity="0.4">
+  <h1>Všechno je <span class="accent">kód</span>.</h1>
+  <h1 class="fragment fade-in" style="margin-top: 0.3em;">I <span class="accent">business</span>.</h1>
+  <aside class="notes"><b>"Všechno je kód. I business."</b></aside>
+</section>
+
+<section>
+  <h1 style="font-size: 3.8em;"><span class="accent">Business</span> as Code.</h1>
+  <div class="fragment fade-in" style="margin-top: 1.5em;">
+    <div id="qr-container" style="display: inline-block;">
+      <canvas id="qr-code" width="320" height="320"></canvas>
+    </div>
+    <p style="margin-top: 1em; color: var(--accent); font-size: 1.3em; font-weight: 500;">
+      businessascode.ai
+    </p>
+  </div>
+  <aside class="notes"><b>"businessascode.ai."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- DĚKUJI                                        -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<section data-background-image="images/Jan Tobolík.jpg" data-background-size="auto 180%" data-background-position="20% 30%" data-background-opacity="0.3">
+  <div style="position: absolute; top: 32%; right: 8%; text-align: right;">
+    <h1>Děkuji.</h1>
+    <p style="margin-top: 2em; font-size: 0.9em;">
+      Jan Tobolík
+    </p>
+    <div style="margin-top: 0.3em; font-size: 1em; line-height: 2.2;">
+      <div>&#9742; +420 777 01 01 77</div>
+      <div>&#9993; tobolik@businessascode.ai</div>
+    </div>
+    <div style="margin-top: 1.2em;">
+      <svg viewBox="0 0 24 24" style="width: 36px; height: 36px; margin-bottom: 8px;"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      <br>
+      <img src="images/qr-linkedin.png" alt="LinkedIn QR" width="320" height="320" style="border-radius: 10px; display: block; margin-left: auto;">
+    </div>
+  </div>
+  <aside class="notes"><b>"Děkuji."</b><br><span style="color:#999;font-size:0.85em;">⏸ Potlesk. Q&amp;A.</span></aside>
+</section>
+
+    </div>
+  </div>
+
+  <!-- Reveal.js -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+
+  <script>
+  // ═══════════════════════════════════════════════════════
+  // ROLE DETECTION: presenter / viewer / standalone
+  // ═══════════════════════════════════════════════════════
+  (function() {
+    'use strict';
+
+    // Capture hash BEFORE Reveal.js touches it
+    window.__PRESENTER_HASH__ = window.location.hash || '';
+
+    var hash = window.__PRESENTER_HASH__;
+    var params = new URLSearchParams(window.location.search);
+    var role, SECRET;
+
+    var hashMatch = hash.match(/[#&]?k=([^&]+)/);
+    if (hashMatch) {
+      role = 'presenter';
+      SECRET = decodeURIComponent(hashMatch[1]);
+      sessionStorage.setItem('PRESENTER_SECRET', SECRET);
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } else if (sessionStorage.getItem('PRESENTER_SECRET')) {
+      role = 'presenter';
+      SECRET = sessionStorage.getItem('PRESENTER_SECRET');
+    } else if (params.get('role') === 'standalone') {
+      role = 'standalone';
+    } else {
+      role = 'viewer';
+    }
+
+    window.__SYNC_ROLE__ = role;
+    window.__SYNC_SECRET__ = SECRET || null;
+  })();
+  </script>
+
+  <script>
+  // ═══════════════════════════════════════════════════════
+  // REVEAL INIT
+  // ═══════════════════════════════════════════════════════
+  var isViewer = (window.__SYNC_ROLE__ === 'viewer');
+
+  Reveal.initialize({
+    hash: !isViewer,
+    controls: !isViewer,
+    progress: true,
+    center: true,
+    transition: 'fade',
+    transitionSpeed: 'slow',
+    width: 1920,
+    height: 1080,
+    margin: 0.04,
+    keyboard: !isViewer,
+    touch: !isViewer,
+    overview: !isViewer,
+    mouseWheel: false,
+    plugins: [ RevealNotes ],
+  });
+  </script>
+
+  <script>
+  // ═══════════════════════════════════════════════════════
+  // SYNC ENGINE
+  // ═══════════════════════════════════════════════════════
+  (function() {
+    'use strict';
+    var role = window.__SYNC_ROLE__;
+    var SECRET = window.__SYNC_SECRET__;
+
+    // Show role badge
+    if (role === 'presenter') {
+      document.getElementById('presenter-badge').style.display = 'block';
+    } else if (role === 'viewer') {
+      document.getElementById('viewer-badge').style.display = 'block';
+    }
+
+    // ─── BREAK STATE ───
+    var breakOverlay = document.getElementById('break-overlay');
+    var breakTimerEl = document.getElementById('break-timer-display');
+    var breakActive = false;
+    var breakPaused = false;
+    var breakSeconds = 600; // 10 min default
+    var breakInterval = null;
+
+    function formatTime(s) {
+      var m = Math.floor(s / 60);
+      var sec = s % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+    }
+
+    function showBreakOverlay() {
+      breakOverlay.style.display = 'flex';
+      breakActive = true;
+      initBreakCanvas();
+    }
+
+    function hideBreakOverlay() {
+      breakOverlay.style.display = 'none';
+      breakActive = false;
+      breakPaused = false;
+      breakSeconds = 600;
+      if (breakInterval) { clearInterval(breakInterval); breakInterval = null; }
+    }
+
+    function startBreakTimer() {
+      if (breakInterval) clearInterval(breakInterval);
+      breakInterval = setInterval(function() {
+        if (!breakPaused && breakSeconds > 0) {
+          breakSeconds--;
+          breakTimerEl.textContent = formatTime(breakSeconds);
+          if (breakSeconds === 0) {
+            breakTimerEl.innerHTML = '<span style="color: var(--green);">POKRAČUJEME</span>';
+            playGong();
+          }
+        }
+      }, 1000);
+    }
+
+    function getBreakState() {
+      if (!breakActive) return { active: false, startedAtMs: null, totalSeconds: 600, elapsedAtPause: null };
+      if (breakPaused) {
+        return { active: true, startedAtMs: null, totalSeconds: 600, elapsedAtPause: 600 - breakSeconds };
+      }
+      return {
+        active: true,
+        startedAtMs: Date.now() - (600 - breakSeconds) * 1000,
+        totalSeconds: 600,
+        elapsedAtPause: null
+      };
+    }
+
+    // ─── BREAK CANVAS (phyllotaxis) ───
+    function initBreakCanvas() {
+      var canvas = document.getElementById('break-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      var golden = Math.PI * (3 - Math.sqrt(5));
+      var cx = canvas.width / 2, cy = canvas.height / 2;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (var i = 0; i < 300; i++) {
+        var r = Math.sqrt(i) * 12;
+        var theta = i * golden;
+        var x = cx + r * Math.cos(theta);
+        var y = cy + r * Math.sin(theta);
+        ctx.beginPath();
+        ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(212,168,83,' + (0.15 - i * 0.0004) + ')';
+        ctx.fill();
+      }
+    }
+
+    // ─── GONG (Web Audio) ───
+    var audioCtx = null;
+    var audioUnlocked = false;
+
+    function unlockAudio() {
+      if (audioUnlocked) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var buf = audioCtx.createBuffer(1, 1, 22050);
+      var src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(audioCtx.destination);
+      src.start(0);
+      audioUnlocked = true;
+    }
+
+    document.addEventListener('click', unlockAudio, { once: false });
+    document.addEventListener('touchstart', unlockAudio, { once: false });
+
+    function playGong() {
+      if (!audioCtx) unlockAudio();
+      if (!audioCtx) return;
+      var now = audioCtx.currentTime;
+      var fundamental = 220;
+      var partials = [1, 1.5, 2.0, 2.8, 3.5, 4.2, 5.1, 6.3, 7.1, 8.4];
+      partials.forEach(function(p, i) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.frequency.value = fundamental * p;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.15 / (i + 1), now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 7);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 7);
+      });
+      // Noise burst
+      var noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.05, audioCtx.sampleRate);
+      var data = noiseBuf.getChannelData(0);
+      for (var j = 0; j < data.length; j++) data[j] = (Math.random() * 2 - 1) * 0.3;
+      var noiseSrc = audioCtx.createBufferSource();
+      var noiseGain = audioCtx.createGain();
+      noiseSrc.buffer = noiseBuf;
+      noiseGain.gain.setValueAtTime(0.4, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      noiseSrc.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      noiseSrc.start(now);
+    }
+
+    // ─── PRESENTER: keyboard for break ───
+    if (role === 'presenter') {
+      document.addEventListener('keydown', function(e) {
+        if (e.shiftKey && e.key === 'P') {
+          e.preventDefault();
+          if (!breakActive) { showBreakOverlay(); startBreakTimer(); }
+          else { hideBreakOverlay(); }
+          lastSent = ''; sendStateNow();
+          return;
+        }
+        if (!breakActive) return;
+        if (e.key === ' ' || e.code === 'Space') {
+          if (breakOverlay.style.display === 'flex') {
+            e.preventDefault(); e.stopPropagation();
+            breakPaused = !breakPaused;
+            lastSent = ''; sendStateNow();
+          }
+        }
+        if (e.key === 'ArrowUp' && breakActive) { e.preventDefault(); breakSeconds = Math.min(breakSeconds + 60, 5999); breakTimerEl.textContent = formatTime(breakSeconds); lastSent = ''; sendStateNow(); }
+        if (e.key === 'ArrowDown' && breakActive) { e.preventDefault(); breakSeconds = Math.max(breakSeconds - 60, 0); breakTimerEl.textContent = formatTime(breakSeconds); lastSent = ''; sendStateNow(); }
+        if (e.key === 'ArrowRight' && breakActive) { e.preventDefault(); breakSeconds = Math.max(breakSeconds - 1, 0); breakTimerEl.textContent = formatTime(breakSeconds); lastSent = ''; sendStateNow(); }
+        if (e.key === 'ArrowLeft' && breakActive) { e.preventDefault(); breakSeconds = Math.min(breakSeconds + 1, 5999); breakTimerEl.textContent = formatTime(breakSeconds); lastSent = ''; sendStateNow(); }
+      }, true);
+    }
+
+    // ─── PRESENTER: send state ───
+    var lastSent = '';
+    var sendDebounceTimer = null;
+
+    function sendStateNow() {
+      if (role !== 'presenter') return;
+      var idx = Reveal.getIndices();
+      var h = idx.h, v = idx.v, f = typeof idx.f === 'number' ? idx.f : -1;
+
+      // Prefer URL hash (authoritative)
+      var hashMatch = window.location.hash.match(/^#\/(\d+)(?:\/(\d+))?(?:\/(\d+))?/);
+      if (hashMatch) {
+        h = parseInt(hashMatch[1]) || 0;
+        v = parseInt(hashMatch[2]) || 0;
+        f = hashMatch[3] !== undefined ? parseInt(hashMatch[3]) : -1;
+      }
+
+      var state = { secret: SECRET, slide: { h: h, v: v, f: f }, break: getBreakState() };
+      var json = JSON.stringify(state);
+      if (json === lastSent) return;
+      lastSent = json;
+      fetch('./sync.php', { method: 'POST', body: json, headers: { 'Content-Type': 'application/json' } })
+        .catch(function() {});
+    }
+
+    function sendStateDebounced() {
+      if (sendDebounceTimer) clearTimeout(sendDebounceTimer);
+      sendDebounceTimer = setTimeout(sendStateNow, 50);
+    }
+
+    if (role === 'presenter') {
+      Reveal.on('slidechanged', function() { lastSent = ''; sendStateNow(); setTimeout(function() { lastSent = ''; sendStateNow(); }, 150); });
+      Reveal.on('fragmentshown', sendStateDebounced);
+      Reveal.on('fragmenthidden', sendStateDebounced);
+      setInterval(sendStateNow, 2000);
+    }
+
+    // ─── VIEWER: poll & apply ───
+    if (role === 'viewer') {
+      // Lock navigation
+      document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+        if (e.key.startsWith('F')) return;
+        var navKeys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown','Space',' '];
+        if (navKeys.indexOf(e.key) !== -1) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+
+      var lastViewerSlideKey = '';
+      var viewerBreakOpen = false;
+      var viewerCountdownInterval = null;
+
+      function applyState(state) {
+        if (!state || !state.slide) return;
+        var s = state.slide;
+        var slideKey = s.h + '/' + s.v + '/' + s.f;
+
+        if (slideKey !== lastViewerSlideKey) {
+          if (s.f >= 0) { Reveal.slide(s.h, s.v, s.f); }
+          else { Reveal.slide(s.h, s.v); }
+
+          var check = Reveal.getIndices();
+          if (check.h === s.h && check.v === s.v) {
+            lastViewerSlideKey = slideKey;
+          }
+
+          // Fragment fix for mobile
+          setTimeout(function() {
+            var slide = Reveal.getCurrentSlide();
+            if (!slide) return;
+            slide.querySelectorAll('.fragment').forEach(function(frag, i) {
+              var fIdx = parseInt(frag.getAttribute('data-fragment-index'));
+              if (isNaN(fIdx)) fIdx = i;
+              if (fIdx <= s.f) { frag.classList.add('visible', 'current-fragment'); }
+              else { frag.classList.remove('visible', 'current-fragment'); }
+            });
+          }, 200);
+        }
+
+        // Break sync
+        var br = state.break || {};
+        if (br.active && !viewerBreakOpen) {
+          showBreakOverlay();
+          viewerBreakOpen = true;
+          // Start local countdown
+          if (br.startedAtMs) {
+            window.__viewerStartedAtMs = br.startedAtMs;
+            window.__viewerTotalSeconds = br.totalSeconds || 600;
+          } else if (br.elapsedAtPause != null) {
+            var remaining = (br.totalSeconds || 600) - br.elapsedAtPause;
+            breakSeconds = remaining;
+            breakTimerEl.textContent = formatTime(remaining);
+            breakPaused = true;
+          }
+          if (!viewerCountdownInterval) {
+            viewerCountdownInterval = setInterval(function() {
+              if (breakPaused) return;
+              if (!window.__viewerStartedAtMs) return;
+              var elapsed = Math.floor((Date.now() - window.__viewerStartedAtMs) / 1000);
+              var remaining = Math.max(0, window.__viewerTotalSeconds - elapsed);
+              if (remaining === 0) {
+                breakTimerEl.innerHTML = '<span style="color: var(--green);">POKRAČUJEME</span>';
+                if (!window.__viewerGongPlayed) { playGong(); window.__viewerGongPlayed = true; }
+                return;
+              }
+              breakTimerEl.textContent = formatTime(remaining);
+            }, 250);
+          }
+        }
+        if (br.active && viewerBreakOpen) {
+          // Update timer source
+          if (br.startedAtMs) {
+            window.__viewerStartedAtMs = br.startedAtMs;
+            window.__viewerTotalSeconds = br.totalSeconds || 600;
+            breakPaused = false;
+          } else if (br.elapsedAtPause != null) {
+            breakPaused = true;
+            var rem = (br.totalSeconds || 600) - br.elapsedAtPause;
+            breakTimerEl.textContent = formatTime(rem);
+          }
+        }
+        if (!br.active && viewerBreakOpen) {
+          hideBreakOverlay();
+          viewerBreakOpen = false;
+          window.__viewerGongPlayed = false;
+          if (viewerCountdownInterval) { clearInterval(viewerCountdownInterval); viewerCountdownInterval = null; }
+        }
+      }
+
+      setInterval(function() {
+        fetch('./sync.php?_=' + Date.now(), { cache: 'no-store' })
+          .then(function(r) { return r.json(); })
+          .then(applyState)
+          .catch(function() {});
+      }, 1000);
+    }
+  })();
+  </script>
+
+  <script>
+  // ═══════════════════════════════════════════════════════
+  // PRESENTATION EXTRAS (QR, subtitles, strikethrough)
+  // ═══════════════════════════════════════════════════════
+
+  // QR codes
+  var qrTargets = [
+    {sel: '#qr-code', url: 'https://businessascode.ai', label: 'businessascode.ai'},
+  ];
+  qrTargets.forEach(function(t) {
+    var canvas = document.querySelector(t.sel);
+    if (!canvas) return;
+    var img = new Image();
+    img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(t.url) + '&bgcolor=ffffff&color=050403';
+    img.alt = 'QR: ' + t.label;
+    img.width = canvas.width;
+    img.height = canvas.height;
+    img.style.borderRadius = '4px';
+    img.onerror = function() {
+      canvas.parentElement.innerHTML = '<div style="width:'+canvas.width+'px;height:'+canvas.height+'px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#050403;font-weight:600;">'+t.label+'</div>';
+    };
+    canvas.replaceWith(img);
+  });
+
+  // Strikethrough animation for before/after slides
+  Reveal.on('fragmentshown', function(event) {
+    var target = event.fragment.parentElement.querySelector('[id$="-before"]');
+    if (target && event.fragment.dataset.fragmentIndex === '1') {
+      target.style.textDecoration = 'line-through';
+      target.style.color = '#dc2626';
+      target.style.opacity = '0.7';
+    }
+  });
+  Reveal.on('fragmenthidden', function(event) {
+    var target = event.fragment.parentElement.querySelector('[id$="-before"]');
+    if (target && event.fragment.dataset.fragmentIndex === '1') {
+      target.style.textDecoration = 'none';
+      target.style.color = '';
+      target.style.opacity = '1';
+    }
+  });
+
+  // Subtitle overlay for vyplaty video
+  (function() {
+    var subs = [
+      {s:1.1, e:1.94, t:"Mr. director."},
+      {s:1.94, e:2.5, t:"Yes?"},
+      {s:2.5, e:3.54, t:"Sign the paychecks."},
+      {s:3.54, e:5.58, t:"Oh no, don't ask me to do that,"},
+      {s:5.58, e:6.84, t:"don't ask me to do that."},
+      {s:6.84, e:7.98, t:"It's the end of the month."},
+      {s:7.98, e:8.6, t:"Again?"},
+      {s:8.6, e:11.12, t:"Of course. It was the end of the month a month ago, too."},
+      {s:11.12, e:12.94, t:"But\u2014in a month, it'll be the end of the month again."},
+      {s:12.94, e:13.04, t:"Yes."},
+      {s:13.04, e:14.5, t:"It'll just go on and on."},
+      {s:14.5, e:16.16, t:"No, you can't ask me to do that."},
+      {s:16.16, e:17.62, t:"Out of the question, out of the question."},
+      {s:17.62, e:18.42, t:"Mr. Sosero."},
+      {s:31.46, e:32.4, t:"Thank you, Mr. director."},
+      {s:33.02, e:34.04, t:"Mr. Bernardel."},
+      {s:52.08, e:53.02, t:"Mr. Dittrex."}
+    ];
+    var video = document.getElementById('vyplaty-video');
+    var overlay = document.getElementById('subtitle-overlay');
+    if (video && overlay) {
+      video.addEventListener('timeupdate', function() {
+        var t = video.currentTime;
+        var found = subs.find(function(s) { return t >= s.s && t <= s.e; });
+        if (found) { overlay.textContent = found.t; overlay.style.opacity = '1'; }
+        else { overlay.style.opacity = '0'; }
+      });
+    }
+  })();
+
+  // Strikethrough for "Dokumentace" label
+  Reveal.on('fragmentshown', function(event) {
+    var docLabel = document.getElementById('doc-label');
+    if (docLabel && event.fragment.parentElement.contains(docLabel)) {
+      docLabel.style.textDecoration = 'line-through';
+      docLabel.style.opacity = '0.4';
+      docLabel.style.color = '#dc2626';
+    }
+  });
+  Reveal.on('fragmenthidden', function(event) {
+    var docLabel = document.getElementById('doc-label');
+    if (docLabel && event.fragment.parentElement.contains(docLabel)) {
+      docLabel.style.textDecoration = 'none';
+      docLabel.style.opacity = '1';
+      docLabel.style.color = '';
+    }
+  });
+  </script>
+</body>
+</html>

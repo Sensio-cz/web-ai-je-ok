@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business as Code – Renesance práce · AI je OK · Ing. Jan Tobolík</title>
+  <!-- KRITICKÉ: zachytit URL hash dřív, než ho Reveal.js použije pro slide navigaci a smaže -->
+  <script>window.__PRESENTER_HASH__ = window.location.hash || '';</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --r-background-color: #050403;
+      --r-main-font: 'DM Sans', system-ui, sans-serif;
+      --r-main-font-size: 48px;
+      --r-main-color: #e7e5e4;
+      --r-heading-font: 'Libre Baskerville', Georgia, serif;
+      --r-heading-color: #ffffff;
+      --r-heading-text-transform: none;
+      --r-heading-letter-spacing: -0.02em;
+      --r-link-color: #d4a853;
+      --r-link-color-hover: #c4952e;
+      --r-selection-background-color: rgba(212, 168, 83, 0.3);
+      --accent: #d4a853;
+      --green: #04a875;
+      --red: #dc2626;
+    }
+
+    .reveal .slides section { text-align: center; }
+    .reveal h1 { font-size: 3.4em; line-height: 1.1; font-weight: 400; text-shadow: 0 4px 40px rgba(0,0,0,0.8), 0 1px 3px rgba(0,0,0,0.9); }
+    .reveal h2 { font-size: 2.4em; line-height: 1.15; font-weight: 400; text-shadow: 0 4px 40px rgba(0,0,0,0.8), 0 1px 3px rgba(0,0,0,0.9); }
+    .reveal h3 { font-size: 1.6em; font-family: var(--r-main-font); font-weight: 600; color: var(--accent); text-shadow: 0 2px 20px rgba(0,0,0,0.8); }
+    .reveal p { font-weight: 300; line-height: 1.6; text-shadow: 0 2px 20px rgba(0,0,0,0.8); }
+    .reveal .accent { color: var(--accent); }
+
+    .img-slide { background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .img-slide::before { content: ''; position: absolute; inset: 0; background: rgba(5, 4, 3, 0.55); z-index: 0; }
+    .img-slide > * { position: relative; z-index: 1; }
+
+    body::before { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 256px; }
+
+    .story-after { color: var(--green); font-size: 3em; font-family: var(--r-heading-font); text-shadow: 0 2px 20px rgba(0,0,0,0.8); }
+    .story-arrow { font-size: 1.5em; color: var(--accent); margin: 0 0.3em; text-shadow: 0 2px 20px rgba(0,0,0,0.8); }
+
+    .yaml-block { background: #171717; border-radius: 8px; padding: 20px 28px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.55em; line-height: 2; text-align: left; display: inline-block; text-shadow: none; }
+    .yaml-block .key { color: var(--accent); }
+    .yaml-block .val { color: #6ee7b7; }
+    .yaml-block .comment { color: #525252; font-style: italic; }
+
+    .divider { width: 240px; height: 1px; margin: 1.4em auto; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.7; }
+    .divider-sm { width: 160px; height: 1px; margin: 1em auto; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.55; }
+  </style>
+</head>
+<body>
+<!-- BREAK OVERLAY (toggle with Shift+P) -->
+<div id="break-overlay" style="display: none; position: fixed; inset: 0; z-index: 9999; background: #050403; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: 'DM Sans', sans-serif; overflow: hidden;">
+  <canvas id="break-canvas" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.55; cursor: crosshair;"></canvas>
+  <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; pointer-events: none;">
+  <p id="break-header" style="font-family: 'Libre Baskerville', serif; font-size: clamp(28px, 8vw, 80px); font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; margin: 0; color: var(--accent);">Přestávka</p>
+  <div id="break-divider" style="width: clamp(180px, 50vw, 480px); height: 1px; margin: 1.4em auto 1.6em; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.7;"></div>
+  <h1 id="break-countdown" style="font-family: 'Libre Baskerville', serif; font-weight: 400; font-size: clamp(80px, 22vw, 220px); color: #fff; line-height: 1; margin: 0; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; transition: color 0.5s, opacity 0.3s, transform 0.15s;">
+    10:00
+  </h1>
+  <div style="width: clamp(150px, 35vw, 320px); height: 1px; margin: 1.6em auto; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.7;"></div>
+  <p id="break-subtitle" style="font-family: 'Libre Baskerville', serif; font-style: italic; font-size: clamp(16px, 3.5vw, 36px); color: rgba(255,255,255,0.55);">&nbsp;</p>
+  </div>
+  <p style="position: absolute; bottom: 24px; right: 32px; font-size: 12px; opacity: 0.25; letter-spacing: 0.2em; text-transform: uppercase; z-index: 2;">Shift + P · zavřít</p>
+</div>
+
+  <div class="reveal">
+    <div class="slides">
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ACT I: THE PROBLEM (slides 1-5)               -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<!-- Slide 1: Title -->
+<section data-background-color="#050403">
+  <div style="position: relative; width: 100%; min-height: 980px; height: 980px;">
+
+    <!-- TOP: event -->
+    <p style="position: absolute; top: 30px; left: 0; right: 0; text-align: center; font-size: 22px; opacity: 0.45; letter-spacing: 0.4em; text-transform: uppercase; margin: 0;">— AI je OK · 16. dubna 2026 · Envelopa Hub —</p>
+
+    <!-- CENTER: hlavní identita -->
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%); text-align: center; width: 100%;">
+      <h1 style="font-size: 4.6em; line-height: 0.95; letter-spacing: -0.01em; margin: 0;">
+        <span class="accent">Business</span><br>as Code
+      </h1>
+      <div class="divider" style="margin: 1.6em auto 1.2em;"></div>
+      <p style="font-size: 0.85em; letter-spacing: 0.3em; text-transform: uppercase; margin: 0; color: var(--accent); font-weight: 500;">
+        Renesance práce
+      </p>
+    </div>
+
+    <!-- BOTTOM LEFT: Ing. Jan Tobolík -->
+    <div style="position: absolute; bottom: 8px; left: 5%; text-align: left;">
+      <p style="margin: 0 0 16px 0; font-size: 32px; opacity: 0.85; letter-spacing: 0.05em; font-weight: 500;">Ing. Jan Tobolík</p>
+      <p style="margin: 0; font-size: 22px; opacity: 0.5;">CEO Sensio.cz · spoluautor metodiky Business as Code</p>
+    </div>
+
+    <!-- RIGHT MID: QR (viewer sync URL) -->
+    <div id="viewer-qr-block" style="position: absolute; top: 38%; right: 50px; text-align: center;">
+      <p style="font-size: 14px; opacity: 0.6; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 12px 0; color: var(--accent);">Sledujte živě</p>
+      <img id="viewer-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=https%3A%2F%2Fwww.aijeok.cz%2Fpresentations%2Fbusiness-as-code%2F&bgcolor=ffffff&color=050403&margin=10" alt="QR" style="width: 220px; height: 220px; background: #fff; padding: 10px; border-radius: 10px; display: block; margin: 0 auto;">
+      <p style="font-size: 18px; opacity: 0.75; margin: 12px 0 0 0; font-family: ui-monospace, monospace; letter-spacing: 0.04em;">
+        aijeok.cz
+      </p>
+    </div>
+
+  </div>
+  <aside class="notes"><b>"Ahoj, jsem Honza Tobolík, vedu firmu Sensio – děláme informační systém pro 350 uměleckých škol. A dneska vám ukážu, proč je AI bez kontextu jen drahý chatbot – a co s tím."</b></aside>
+</section>
+
+<!-- Slide 2: Používáte ChatGPT? -->
+<section>
+  <h1>Používáte <span class="accent">ChatGPT</span>?</h1>
+  <p class="fragment fade-in" style="font-size: 1.3em; margin-top: 1.5em;">
+    A pokaždé mu musíte znovu vysvětlovat,<br><strong style="color: var(--accent);">kdo jste?</strong>
+  </p>
+  <aside class="notes"><b>"Zvedněte ruku, kdo z vás už používá ChatGPT nebo jiný AI nástroj. (pauza) A teď – kdo z vás má pocit, že mu pokaždé musíte znovu říkat, co děláte, co potřebujete, kdo jste?"</b></aside>
+</section>
+
+<!-- Slide 3: Prázdný notes -->
+<section>
+  <h1>ChatGPT je <span class="accent">prázdný notes</span>.</h1>
+  <p class="fragment fade-in" style="font-size: 1.2em; margin-top: 1em;">Nic o vás neví.</p>
+  <p class="fragment fade-in" style="font-size: 1.2em;">Nic si nepamatuje.</p>
+  <p class="fragment fade-in" style="font-size: 1.2em;">Pokaždé začínáte <strong style="color: var(--red);">od nuly</strong>.</p>
+  <aside class="notes"><b>"ChatGPT je prázdný notes. Nic o vás neví. Nemá kontext. Každý nový chat = nový člověk, kterému všechno vysvětlujete od píky. A to je problém."</b></aside>
+</section>
+
+<!-- Slide 4: 5 lidí, 5 verzí pravdy -->
+<section>
+  <h2>Představte si tým.<br>5 lidí. 5 hlav.</h2>
+  <h1 class="fragment fade-in" style="margin-top: 0.8em; color: var(--red);">5 verzí pravdy.</h1>
+  <p class="fragment fade-in" style="font-size: 1.1em; margin-top: 1em; opacity: 0.7;">
+    Každý má svoje poznámky. Svoje šablony. Svůj způsob.
+  </p>
+  <aside class="notes"><b>"Teď si představte tým. 5 lidí, 5 hlav – každý si vede věci po svém. Jeden má Excel, druhý Word, třetí to má v hlavě. 5 verzí pravdy. Klient slyší 5 různých odpovědí."</b></aside>
+</section>
+
+<!-- Slide 5: Problém kontextu -->
+<section>
+  <h1>To není problém <span class="accent">AI</span>.</h1>
+  <h1 class="fragment fade-in" style="margin-top: 0.8em;">To je problém <span class="accent">kontextu</span>.</h1>
+  <aside class="notes"><b>"Tohle není problém AI. AI je dobrá. Problém je, že nemá co číst. Nemá kontext. A bez kontextu je i ta nejchytřejší AI jen... prázdný notes."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ACT II: ŘEŠENÍ (slides 6-8) – zhustěno       -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<!-- Slide 6: Leonardo + zápisník pro tým (spojeno) -->
+<section>
+  <h2>Leonardo da Vinci zanechal<br>přes <span class="accent">7 000 stránek</span> poznámek.</h2>
+  <p class="fragment fade-in" style="font-size: 1.15em; margin-top: 0.8em; opacity: 0.7;">
+    Ne proto, že byl génius. <strong style="color: var(--accent);">Proto se stal géniem.</strong>
+  </p>
+  <div class="divider-sm"></div>
+  <h2 class="fragment fade-in" style="margin-top: 0.8em;">
+    Co kdyby váš tým měl taky jeden <span class="accent">zápisník</span>?
+  </h2>
+  <p class="fragment fade-in" style="font-size: 1.1em; margin-top: 0.6em; opacity: 0.7;">
+    Jeden originál. Vždy aktuální. Všichni čtou totéž.
+  </p>
+  <aside class="notes"><b>"Leonardo zanechal přes 7 000 stránek poznámek. Anatomie, stroje, malby – všechno v jednom zápisníku. Nestal se géniem proto, že měl talent. Stal se géniem proto, že si všechno zapisoval. Co kdyby váš tým měl taky jeden zápisník? Ne 5 Excelů, ne 3 Wordy a 2 hlavy. Jeden originál."</b></aside>
+</section>
+
+<!-- Slide 7: Pas + paměť (spojeno) -->
+<section>
+  <div style="display: flex; align-items: flex-start; justify-content: center; gap: 80px; flex-wrap: wrap;">
+    <!-- Pas -->
+    <div style="text-align: center; max-width: 500px;">
+      <h3 style="margin-bottom: 0.6em;">Každý dokument má <span style="color: #fff;">pas</span></h3>
+      <div class="yaml-block" style="font-size: 0.5em;">
+        <span class="comment">---</span><br>
+        <span class="key">název:</span> <span class="val">Návod na onboarding</span><br>
+        <span class="key">autor:</span> <span class="val">Jana Nováková</span><br>
+        <span class="key">stav:</span> <span class="val">schváleno</span><br>
+        <span class="key">vlastník:</span> <span class="val">HR tým</span><br>
+        <span class="comment">---</span>
+      </div>
+      <p style="font-size: 0.75em; opacity: 0.5; margin-top: 0.6em; text-shadow: none;">Kdo napsal. Kdy. Jaký status.</p>
+    </div>
+    <!-- Paměť -->
+    <div class="fragment fade-in" style="text-align: center; max-width: 500px;">
+      <h3 style="margin-bottom: 0.6em;">Zápisník má <span style="color: #fff;">paměť</span></h3>
+      <div style="font-size: 1.1em; line-height: 1.8; text-shadow: none;">
+        <p style="margin: 0;">Každá změna se zapamatuje.</p>
+        <p style="margin: 0;">Vidíte kdo, kdy, co a proč.</p>
+        <p style="margin: 0;">Můžete se <strong style="color: var(--accent);">vrátit v čase</strong>.</p>
+      </div>
+      <p style="font-size: 0.75em; opacity: 0.5; margin-top: 0.6em; text-shadow: none;">Ctrl+Z pro celou firmu.</p>
+    </div>
+  </div>
+  <aside class="notes"><b>"Každý dokument má svůj pas – kdo napsal, kdy, jestli je platný. A zápisník má paměť – každá změna se zapamatuje. Někdo pokazí návod? Vrátíte se o verzi zpět. Jako Ctrl+Z pro celou firmu."</b></aside>
+</section>
+
+<!-- Slide 8: KEY SLIDE – jazyk pro stroj + AI agent -->
+<section>
+  <h2>Tenhle zápisník je napsaný jazykem,<br>kterému rozumí i <span class="accent">stroj</span>.</h2>
+  <div class="divider-sm"></div>
+  <div class="fragment fade-in" style="margin-top: 1.2em; font-size: 1.1em;">
+    <span style="color: var(--accent); font-weight: 600;">Markdown</span> = čitelný text &nbsp;·&nbsp;
+    <span style="color: var(--accent); font-weight: 600;">YAML</span> = štítek (pas) &nbsp;·&nbsp;
+    <span style="color: var(--accent); font-weight: 600;">Git</span> = paměť
+  </div>
+  <h2 class="fragment fade-in" style="margin-top: 1em;">
+    A proto nad ním může sedět<br><span class="accent">AI agent</span>.
+  </h2>
+  <aside class="notes"><b>"Tenhle zápisník není jen pro lidi. Markdown – prostý text. YAML – strojově čitelný štítek. Git – paměť, kterou AI umí procházet. A proto nad tím celým může sedět AI agent."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ACT III: JAK TO VYPADÁ (slides 9-11)          -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<!-- Slide 9: Architektura zápisníku -->
+<section>
+  <h2>Takhle vypadá zápisník <span class="accent">firmy</span>.</h2>
+  <div class="fragment fade-in" style="margin-top: 1.2em; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; font-size: 0.8em; text-shadow: none;">
+    <div style="background: rgba(212,168,83,0.1); border: 1px solid rgba(212,168,83,0.3); border-radius: 10px; padding: 18px 24px; min-width: 200px;">
+      <strong style="color: var(--accent); font-size: 1.2em;">📋 strategie/</strong>
+      <p style="opacity: 0.6; margin: 6px 0 0 0;">Vize, OKRy, rozhodnutí</p>
+    </div>
+    <div style="background: rgba(212,168,83,0.1); border: 1px solid rgba(212,168,83,0.3); border-radius: 10px; padding: 18px 24px; min-width: 200px;">
+      <strong style="color: var(--accent); font-size: 1.2em;">⚙️ procesy/</strong>
+      <p style="opacity: 0.6; margin: 6px 0 0 0;">Prodej, onboarding, fakturace</p>
+    </div>
+    <div style="background: rgba(212,168,83,0.1); border: 1px solid rgba(212,168,83,0.3); border-radius: 10px; padding: 18px 24px; min-width: 200px;">
+      <strong style="color: var(--accent); font-size: 1.2em;">📄 šablony/</strong>
+      <p style="opacity: 0.6; margin: 6px 0 0 0;">Nabídky, smlouvy, emaily</p>
+    </div>
+    <div style="background: rgba(212,168,83,0.1); border: 1px solid rgba(212,168,83,0.3); border-radius: 10px; padding: 18px 24px; min-width: 200px;">
+      <strong style="color: var(--accent); font-size: 1.2em;">👥 kontext/</strong>
+      <p style="opacity: 0.6; margin: 6px 0 0 0;">Klienti, produkty, tým</p>
+    </div>
+  </div>
+  <p class="fragment fade-in" style="font-size: 0.95em; margin-top: 1.2em; opacity: 0.6;">
+    Každý soubor má svůj pas. Agent ví, kam se podívat.
+  </p>
+  <aside class="notes"><b>"Takhle vypadá zápisník firmy. Složky: strategie, procesy, šablony, kontext o klientech a produktech. Každý soubor má pas. Agent ví, kam se podívat – nemusíte mu nic vysvětlovat."</b></aside>
+</section>
+
+<!-- Slide 10: Agent v akci – flow -->
+<section>
+  <h2><span class="accent">„Připrav nabídku pro klienta X."</span></h2>
+  <div style="margin-top: 1.5em; display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; font-size: 0.8em;">
+    <div class="fragment fade-in" style="padding: 20px 28px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); text-shadow: none; max-width: 200px; text-align: center;">
+      <strong style="display: block; color: var(--accent); margin-bottom: 4px; font-size: 1.15em;">1. Čte kontext</strong>
+      Kdo je klient, jaký má obor, co potřebuje
+    </div>
+    <span class="fragment fade-in" style="padding: 0 16px; color: var(--accent); font-size: 1.8em;">→</span>
+    <div class="fragment fade-in" style="padding: 20px 28px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); text-shadow: none; max-width: 200px; text-align: center;">
+      <strong style="display: block; color: var(--accent); margin-bottom: 4px; font-size: 1.15em;">2. Načte ceník</strong>
+      Správné služby, správné ceny
+    </div>
+    <span class="fragment fade-in" style="padding: 0 16px; color: var(--accent); font-size: 1.8em;">→</span>
+    <div class="fragment fade-in" style="padding: 20px 28px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); text-shadow: none; max-width: 200px; text-align: center;">
+      <strong style="display: block; color: var(--accent); margin-bottom: 4px; font-size: 1.15em;">3. Použije šablonu</strong>
+      Firemní styl, ověřená struktura
+    </div>
+    <span class="fragment fade-in" style="padding: 0 16px; color: var(--accent); font-size: 1.8em;">→</span>
+    <div class="fragment fade-in" style="padding: 20px 28px; border-radius: 10px; background: rgba(4,168,117,0.15); border: 2px solid rgba(4,168,117,0.4); text-shadow: none; max-width: 200px; text-align: center;">
+      <strong style="display: block; color: var(--green); margin-bottom: 4px; font-size: 1.15em;">4. Hotová nabídka</strong>
+      DOCX na stole za sekundy
+    </div>
+  </div>
+  <aside class="notes"><b>"Řeknete: připrav nabídku pro klienta X. Agent přečte, kdo ten klient je. Načte ceník. Použije vaši šablonu. A za sekundy máte hotový DOCX na stole. Ne proto, že je chytrý – ale proto, že má co číst."</b></aside>
+</section>
+
+<!-- Slide 11: Closes the circle -->
+<section>
+  <h2 style="opacity: 0.5;">ChatGPT = <span style="color: var(--red);">prázdný notes</span></h2>
+  <div class="divider-sm"></div>
+  <div class="fragment fade-in">
+    <h2>Leonardův zápisník + AI agent</h2>
+    <h1 style="margin-top: 0.5em;">= <span class="accent">kolega</span>,<br>který zná celou firmu.</h1>
+  </div>
+  <aside class="notes"><b>"ChatGPT bez kontextu = prázdný notes. Leonardův zápisník plus AI agent? Kolega, který zná celou vaši firmu. Ne proto, že je chytrý – proto, že má co číst."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ACT IV: DŮKAZY (slides 12-15) – s mostem      -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<!-- Slide 12: MOST – kontext pro čísla -->
+<section>
+  <h2>Tenhle systém běží<br>u nás v <span class="accent">Sensiu</span>.</h2>
+  <div class="divider-sm"></div>
+  <p class="fragment fade-in" style="font-size: 1.2em; margin-top: 1em;">
+    5 lidí. Informační systém pro <strong style="color: var(--accent);">350 škol</strong>.
+  </p>
+  <p class="fragment fade-in" style="font-size: 1.2em;">
+    16 let na trhu. Reálná čísla, ne teorie.
+  </p>
+  <aside class="notes"><b>"Tohle není teorie. Tenhle systém běží u nás v Sensiu. 5 lidí, informační systém pro 350 základních uměleckých škol, 16 let na trhu. A teď vám ukážu, co to změnilo."</b></aside>
+</section>
+
+<!-- Slide 13: Video výplaty -->
+<section data-background-color="#0a0a0a">
+  <div id="video-container" style="position: relative; display: inline-block; width: 100%; max-height: 90vh; background: #000;" ondblclick="this.requestFullscreen()">
+    <video id="vyplaty-video" src="images/vyplaty.mp4" data-autoplay controls style="width: 100%; height: 100%; object-fit: contain; cursor: pointer;"></video>
+  </div>
+  <aside class="notes"><b>"Kolegyně odešla do důchodu. 10 let zpracovávala mzdy. Vše v hlavě. Tohle bylo moje každý měsíc." Pustit jen 10s.</b></aside>
+</section>
+
+<!-- Slide 14: Strikethrough numbers -->
+<section class="img-slide" data-background-image="images/21-payroll-result.jpg" data-background-opacity="0.25">
+  <h3 style="font-size: 1.2em; opacity: 0.6; margin-bottom: 1.5em;">Po zakódování do zápisníku:</h3>
+
+  <div style="margin-bottom: 1.8em;">
+    <p style="font-size: 0.9em; opacity: 0.5; margin-bottom: 0.3em;">Mzdy měsíčně</p>
+    <span id="payroll-before" style="font-size: 2em; font-family: var(--r-heading-font); color: var(--r-main-color); text-shadow: 0 2px 20px rgba(0,0,0,0.8); transition: all 0.5s ease;">5 hodin</span>
+    <span class="fragment fade-in" data-fragment-index="1">
+      <span class="story-arrow">→</span>
+      <span class="story-after">30 minut</span>
+    </span>
+  </div>
+
+  <div style="margin-bottom: 1.8em;">
+    <p style="font-size: 0.9em; opacity: 0.5; margin-bottom: 0.3em;">CRM zápis schůzky</p>
+    <span id="crm-before" style="font-size: 2em; font-family: var(--r-heading-font); color: var(--r-main-color); text-shadow: 0 2px 20px rgba(0,0,0,0.8); transition: all 0.5s ease;">15–20 minut</span>
+    <span class="fragment fade-in" data-fragment-index="1">
+      <span class="story-arrow">→</span>
+      <span class="story-after">Upload nahrávky</span>
+    </span>
+  </div>
+
+  <div style="margin-bottom: 1.8em;">
+    <p style="font-size: 0.9em; opacity: 0.5; margin-bottom: 0.3em;">Administrativa celkově</p>
+    <span id="admin-before" style="font-size: 2em; font-family: var(--r-heading-font); color: var(--r-main-color); text-shadow: 0 2px 20px rgba(0,0,0,0.8); transition: all 0.5s ease;">100 %</span>
+    <span class="fragment fade-in" data-fragment-index="1">
+      <span class="story-arrow">→</span>
+      <span class="story-after">−60 %</span>
+    </span>
+  </div>
+  <aside class="notes"><b>"Mzdy: 5 hodin měsíčně, teď 30 minut. CRM zápis: 20 minut ručně, teď uploadnu nahrávku a AI to zapíše za mě. Administrativa celkově: minus 60 procent."</b></aside>
+</section>
+
+<!-- Slide 15: Governance + škálování -->
+<section>
+  <h2>A co tým s <span class="accent">50 lidmi</span>?</h2>
+  <p class="fragment fade-in" style="font-size: 1.15em; margin-top: 1em;">
+    Nový člověk. Místo 6 měsíců zaučování –<br>
+    <strong style="color: var(--accent);">otevře zápisník a má všechno.</strong>
+  </p>
+  <div class="divider-sm"></div>
+  <div class="fragment fade-in" style="margin-top: 1em;">
+    <h2 style="line-height: 1.4; font-size: 1.8em;">
+      Člověk <span class="accent">rozhoduje</span>.<br>
+      Stroj <span class="accent">vykonává</span>.<br>
+      Zápisník <span class="accent">předává znalosti</span>.
+    </h2>
+  </div>
+  <aside class="notes"><b>"A co firma s 50 lidmi? Nový člověk – místo 6 měsíců zaučování otevře zápisník a má všechno. Procesy, šablony, historii. Ale – kdo rozhoduje? Vždycky člověk. Stroj vykonává. Zápisník předává znalosti."</b></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ACT V: CLOSE (slides 16-18) – from OHK 40-42 -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<!-- Slide 16: Všechno je kód -->
+<section class="img-slide" data-background-image="images/01-code-abstract.jpg" data-background-opacity="0.4">
+  <h1>Všechno je <span class="accent">kód</span>.</h1>
+  <div style="margin-top: 1.2em; font-size: 1.6em; line-height: 1.4;">
+    <span class="fragment fade-in" style="margin: 0 0.4em;">DNA.</span>
+    <span class="fragment fade-in" style="margin: 0 0.4em;">Hudba.</span>
+    <span class="fragment fade-in" style="margin: 0 0.4em;">Jazyk.</span>
+    <span class="fragment fade-in" style="margin: 0 0.4em;">Matematika.</span>
+  </div>
+  <h1 class="fragment fade-in" style="margin-top: 1em;">I <span class="accent">business</span>.</h1>
+  <aside class="notes"><b>"Všechno je kód. DNA – kód pro buňku. Hudba – noty jsou kód pro hudebníky. Jazyk – písmena jsou kód pro myšlenky. Matematika – kód pro vesmír. A business? Procesy, znalosti, rozhodování. Taky kód. Jen jsme to dosud nepsali."</b></aside>
+</section>
+
+<!-- Slide 17: Business as Code -->
+<section>
+  <h1 style="font-size: 3.8em;"><span class="accent">Business</span> as Code.</h1>
+  <div class="fragment fade-in" style="margin-top: 1.5em;">
+    <div id="qr-container" style="display: inline-block;">
+      <canvas id="qr-code" width="320" height="320"></canvas>
+    </div>
+    <p style="margin-top: 1em; color: var(--accent); font-size: 1.3em; font-weight: 500;">
+      businessascode.ai
+    </p>
+  </div>
+  <aside class="notes"><b>"businessascode.ai. Tam najdete metodiku, články, komunitu."</b></aside>
+</section>
+
+<!-- Slide 18: Děkuji -->
+<section data-background-image="images/Jan Tobolík.jpg" data-background-size="auto 180%" data-background-position="20% 30%" data-background-opacity="0.3">
+  <div style="position: absolute; top: 32%; right: 8%; text-align: right;">
+    <h1>Děkuji.</h1>
+    <p style="margin-top: 2em; font-size: 0.9em;">
+      Jan Tobolík
+    </p>
+    <div style="margin-top: 0.3em; font-size: 1em; line-height: 2.2;">
+      <div>&#9742; +420 777 01 01 77</div>
+      <div>&#9993; tobolik@businessascode.ai</div>
+    </div>
+    <div style="margin-top: 1.2em;">
+      <svg viewBox="0 0 24 24" style="width: 36px; height: 36px; margin-bottom: 8px;"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      <br>
+      <img src="images/qr-linkedin.png" alt="LinkedIn QR" width="320" height="320" style="border-radius: 10px; display: block; margin-left: auto;">
+    </div>
+  </div>
+  <aside class="notes"><b>"Děkuji."</b><br><span style="color:#999;font-size:0.85em;">⏸ Potlesk. Q&amp;A.</span></aside>
+</section>
+
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      controls: false,
+      progress: true,
+      center: true,
+      transition: 'fade',
+      transitionSpeed: 'slow',
+      width: 1920,
+      height: 1080,
+      margin: 0.04,
+      plugins: [ RevealNotes ],
+    });
+  </script>
+  <script>
+    // QR codes
+    var qrTargets = [
+      {sel: '#qr-code', url: 'https://businessascode.ai', label: 'businessascode.ai'},
+    ];
+    qrTargets.forEach(function(t) {
+      var canvas = document.querySelector(t.sel);
+      if (!canvas) return;
+      var img = new Image();
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(t.url) + '&bgcolor=ffffff&color=050403';
+      img.alt = 'QR: ' + t.label;
+      img.width = canvas.width;
+      img.height = canvas.height;
+      img.style.borderRadius = '4px';
+      img.onerror = function() {
+        canvas.parentElement.innerHTML = '<div style="width:'+canvas.width+'px;height:'+canvas.height+'px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#050403;font-weight:600;">'+t.label+'</div>';
+      };
+      canvas.replaceWith(img);
+    });
+  </script>
+  <script>
+    // Strikethrough animation for before/after slides
+    Reveal.on('fragmentshown', function(event) {
+      var target = event.fragment.parentElement.querySelector('[id$="-before"]');
+      if (target && event.fragment.dataset.fragmentIndex === '1') {
+        target.style.textDecoration = 'line-through';
+        target.style.color = '#dc2626';
+        target.style.opacity = '0.7';
+      }
+    });
+    Reveal.on('fragmenthidden', function(event) {
+      var target = event.fragment.parentElement.querySelector('[id$="-before"]');
+      if (target && event.fragment.dataset.fragmentIndex === '1') {
+        target.style.textDecoration = 'none';
+        target.style.color = '';
+        target.style.opacity = '1';
+      }
+    });
+
+
+    // Break overlay – Shift+P toggle + countdown + bell
+    var breakInterval = null;
+    var breakSeconds = 600; // 10 minut
+
+    function updateBreakDisplay() {
+      var el = document.getElementById('break-countdown');
+      if (!el) return;
+      var m = Math.floor(breakSeconds / 60);
+      var s = breakSeconds % 60;
+      var mStr = String(m);
+      var sStr = (s < 10 ? '0' : '') + s;
+      var html = '';
+      for (var i = 0; i < mStr.length; i++) {
+        html += '<span style="display:inline-block; width:0.7em; text-align:center;">' + mStr[i] + '</span>';
+      }
+      html += '<span style="display:inline-block; width:0.45em; text-align:center; margin: 0 0.05em;">:</span>';
+      for (var j = 0; j < sStr.length; j++) {
+        html += '<span style="display:inline-block; width:0.7em; text-align:center;">' + sStr[j] + '</span>';
+      }
+      el.innerHTML = html;
+    }
+
+    // ===== FIBONACCI / GOLDEN RATIO BREAK ANIMATION =====
+    var breakAnimRAF = null;
+    var breakSpirals = [];
+    var breakParticles = [];
+    var mouseX = -1, mouseY = -1, mouseActive = false;
+    var explosions = [];
+
+    function setupBreakInteractivity() {
+      var canvas = document.getElementById('break-canvas');
+      if (!canvas || canvas.__interactivitySetup) return;
+      canvas.__interactivitySetup = true;
+
+      function getCanvasCoords(e) {
+        var rect = canvas.getBoundingClientRect();
+        var clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+        var clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      canvas.addEventListener('mousemove', function(e) {
+        var c = getCanvasCoords(e);
+        mouseX = c.x; mouseY = c.y; mouseActive = true;
+      });
+      canvas.addEventListener('mouseleave', function() { mouseActive = false; });
+      canvas.addEventListener('touchmove', function(e) {
+        e.preventDefault();
+        var c = getCanvasCoords(e);
+        mouseX = c.x; mouseY = c.y; mouseActive = true;
+      }, { passive: false });
+      canvas.addEventListener('touchend', function() { mouseActive = false; });
+
+      function fireExplosion(e) {
+        var c = getCanvasCoords(e);
+        explosions.push({ x: c.x, y: c.y, time: performance.now(), force: 25 });
+      }
+      canvas.addEventListener('click', fireExplosion);
+      canvas.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        fireExplosion(e);
+      }, { passive: false });
+    }
+
+    function initBreakAnimation() {
+      var canvas = document.getElementById('break-canvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      breakSpirals = [];
+      breakParticles = [];
+      var w = canvas.width, h = canvas.height;
+      function safeSpawn() {
+        var side = Math.floor(Math.random() * 4);
+        if (side === 0) return { x: w * (0.15 + Math.random() * 0.7), y: h * (-0.1 + Math.random() * 0.25) };
+        if (side === 1) return { x: w * (0.75 + Math.random() * 0.3), y: h * (0.15 + Math.random() * 0.7) };
+        if (side === 2) return { x: w * (0.15 + Math.random() * 0.7), y: h * (0.85 + Math.random() * 0.25) };
+        return { x: w * (-0.1 + Math.random() * 0.25), y: h * (0.15 + Math.random() * 0.7) };
+      }
+      for (var i = 0; i < 3; i++) {
+        var pos = safeSpawn();
+        breakSpirals.push({
+          cx: pos.x, cy: pos.y,
+          rotation: Math.random() * Math.PI * 2,
+          rotationSpeed: 0,
+          progress: i * 0.6,
+          maxRadius: Math.max(w, h) * (0.5 + Math.random() * 0.4),
+          scale: 1,
+          dir: Math.random() > 0.5 ? 1 : -1
+        });
+      }
+      for (var j = 0; j < 60; j++) {
+        breakParticles.push({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+          r: Math.random() * 1.8 + 0.6,
+          twinkle: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function drawBreakFrame() {
+      var canvas = document.getElementById('break-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = canvas.width, h = canvas.height;
+      ctx.fillStyle = 'rgba(5, 4, 3, 0.08)';
+      ctx.fillRect(0, 0, w, h);
+      var nowMs = performance.now();
+      explosions = explosions.filter(function(ex) { return nowMs - ex.time < 600; });
+      breakParticles.forEach(function(p) {
+        if (mouseActive) {
+          var dx = mouseX - p.x, dy = mouseY - p.y;
+          var dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist > 8) { p.vx += (dx / dist) * 0.18; p.vy += (dy / dist) * 0.18; }
+        }
+        for (var ex = 0; ex < explosions.length; ex++) {
+          var e = explosions[ex];
+          var age = (nowMs - e.time) / 1000;
+          if (age > 0.6) continue;
+          var dxe = p.x - e.x, dye = p.y - e.y;
+          var dste = Math.sqrt(dxe*dxe + dye*dye) || 1;
+          if (dste > 600) continue;
+          var falloff = Math.max(0, 1 - dste / 600) * Math.max(0, 1 - age * 3);
+          p.vx += (dxe / dste) * e.force * falloff;
+          p.vy += (dye / dste) * e.force * falloff;
+        }
+        p.vx *= 0.94; p.vy *= 0.94;
+        p.vx += (Math.random() - 0.5) * 0.04;
+        p.vy += (Math.random() - 0.5) * 0.04;
+        p.x += p.vx; p.y += p.vy;
+        p.twinkle += 0.03;
+        if (p.x < 0) p.x = w; else if (p.x > w) p.x = 0;
+        if (p.y < 0) p.y = h; else if (p.y > h) p.y = 0;
+        var alpha = (Math.sin(p.twinkle) * 0.5 + 0.5) * 0.6;
+        if (mouseActive) {
+          var dxm = mouseX - p.x, dym = mouseY - p.y;
+          var dm = Math.sqrt(dxm*dxm + dym*dym);
+          if (dm < 200) alpha = Math.min(1, alpha + (1 - dm/200) * 0.5);
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(212, 168, 83, ' + alpha + ')';
+        ctx.fill();
+      });
+      explosions.forEach(function(e) {
+        var age = (nowMs - e.time) / 1000;
+        if (age > 0.6) return;
+        var radius = age * 800;
+        var alpha = Math.max(0, 1 - age / 0.6) * 0.6;
+        ctx.beginPath(); ctx.arc(e.x, e.y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(212, 168, 83, ' + alpha + ')'; ctx.lineWidth = 2; ctx.stroke();
+      });
+      if (mouseActive) {
+        var grad = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 150);
+        grad.addColorStop(0, 'rgba(212, 168, 83, 0.18)');
+        grad.addColorStop(1, 'rgba(212, 168, 83, 0)');
+        ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(mouseX, mouseY, 150, 0, Math.PI * 2); ctx.fill();
+      }
+      var goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      var TOTAL_POINTS = 380;
+      var safeSpawnLocal = function() {
+        var side = Math.floor(Math.random() * 4);
+        if (side === 0) return { x: w * (0.15 + Math.random() * 0.7), y: h * (-0.1 + Math.random() * 0.25) };
+        if (side === 1) return { x: w * (0.75 + Math.random() * 0.3), y: h * (0.15 + Math.random() * 0.7) };
+        if (side === 2) return { x: w * (0.15 + Math.random() * 0.7), y: h * (0.85 + Math.random() * 0.25) };
+        return { x: w * (-0.1 + Math.random() * 0.25), y: h * (0.15 + Math.random() * 0.7) };
+      };
+      breakSpirals.forEach(function(s) {
+        s.progress += 0.0010;
+        if (s.progress > 2.4) {
+          var pos = safeSpawnLocal();
+          s.cx = pos.x; s.cy = pos.y;
+          s.rotation = Math.random() * Math.PI * 2; s.rotationSpeed = 0;
+          s.maxRadius = Math.max(w, h) * (0.5 + Math.random() * 0.4);
+          s.scale = 1; s.dir = Math.random() > 0.5 ? 1 : -1; s.progress = 0;
+        }
+        var fade, scale;
+        if (s.progress < 0.3) { fade = s.progress / 0.3; scale = 1; s.rotationSpeed = 0.0005; }
+        else if (s.progress < 1.7) { fade = 1; scale = 1; s.rotationSpeed = 0.0008; }
+        else {
+          var exitT = (s.progress - 1.7) / 0.7;
+          fade = Math.max(0, 1 - exitT * 1.2);
+          scale = 1 + exitT * 0.9;
+          s.rotationSpeed = 0.003 + exitT * 0.018;
+        }
+        s.rotation += s.dir * s.rotationSpeed;
+        if (fade <= 0) return;
+        var c = (s.maxRadius * scale) / Math.sqrt(TOTAL_POINTS);
+        var growProgress = Math.min(1, s.progress / 0.3);
+        var pointsToDraw = Math.floor(TOTAL_POINTS * growProgress);
+        for (var k2 = 0; k2 < pointsToDraw; k2 += 1) {
+          var r2 = c * Math.sqrt(k2);
+          var ang2 = s.rotation + s.dir * k2 * goldenAngle;
+          var x2 = s.cx + Math.cos(ang2) * r2;
+          var y2 = s.cy + Math.sin(ang2) * r2;
+          var dotSize = 1 + (k2 / TOTAL_POINTS) * 2.8;
+          ctx.beginPath(); ctx.arc(x2, y2, dotSize, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(212, 168, 83, ' + (0.55 * fade) + ')'; ctx.fill();
+        }
+      });
+      breakAnimRAF = requestAnimationFrame(drawBreakFrame);
+    }
+
+    function startBreakAnimation() {
+      initBreakAnimation(); setupBreakInteractivity();
+      var canvas = document.getElementById('break-canvas');
+      if (canvas) { var ctx = canvas.getContext('2d'); ctx.fillStyle = '#050403'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+      mouseActive = false; explosions = [];
+      if (breakAnimRAF) cancelAnimationFrame(breakAnimRAF);
+      breakAnimRAF = requestAnimationFrame(drawBreakFrame);
+    }
+    function stopBreakAnimation() { if (breakAnimRAF) { cancelAnimationFrame(breakAnimRAF); breakAnimRAF = null; } }
+    window.addEventListener('resize', function() {
+      var canvas = document.getElementById('break-canvas');
+      if (canvas && document.getElementById('break-overlay').style.display === 'flex') initBreakAnimation();
+    });
+
+    function startBreakCountdown() {
+      breakSeconds = 600;
+      var header = document.getElementById('break-header'); if (header) header.style.display = '';
+      var divider = document.getElementById('break-divider'); if (divider) divider.style.display = '';
+      startBreakAnimation();
+      var sub = document.getElementById('break-subtitle');
+      var num = document.getElementById('break-countdown');
+      if (sub) sub.innerHTML = '&nbsp;';
+      if (num) num.style.color = '#fff';
+      updateBreakDisplay();
+      if (breakInterval) clearInterval(breakInterval);
+      breakInterval = setInterval(function() {
+        breakSeconds--;
+        if (breakSeconds <= 0) { breakSeconds = 0; updateBreakDisplay(); clearInterval(breakInterval); breakInterval = null; onBreakEnd(); }
+        else updateBreakDisplay();
+      }, 1000);
+    }
+    function stopBreakCountdown() { if (breakInterval) { clearInterval(breakInterval); breakInterval = null; } }
+
+    function onBreakEnd() {
+      var sub = document.getElementById('break-subtitle');
+      var num = document.getElementById('break-countdown');
+      var header = document.getElementById('break-header');
+      if (header) header.style.display = 'none';
+      if (num) {
+        num.innerHTML = '<span style="font-family: \'Libre Baskerville\', serif; font-size: clamp(36px, 10vw, 160px); letter-spacing: 0; color: var(--accent); display: inline-block; max-width: 92vw; line-height: 1;">POKRAČUJEME</span>';
+        num.style.color = 'var(--accent)';
+      }
+      if (sub) sub.innerHTML = '&nbsp;';
+      playTheatreBell();
+    }
+
+    var sharedAudioCtx = null;
+    function getAudioCtx() {
+      if (!sharedAudioCtx) { try { sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; } }
+      if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(function(){});
+      return sharedAudioCtx;
+    }
+    var audioUnlocked = false;
+    function unlockAudio() {
+      if (audioUnlocked) return;
+      var ctx = getAudioCtx();
+      if (ctx) { var buf = ctx.createBuffer(1, 1, 22050); var src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); try { src.start(0); } catch(e){} audioUnlocked = true; }
+    }
+    ['touchstart', 'touchend', 'mousedown', 'keydown', 'click'].forEach(function(ev) {
+      document.addEventListener(ev, unlockAudio, { once: true, capture: true });
+    });
+
+    function playTheatreBell() {
+      try {
+        var ctx = getAudioCtx(); if (!ctx) return;
+        var now = ctx.currentTime;
+        var fundamental = 220;
+        var noiseDur = 0.15;
+        var bufferSize = ctx.sampleRate * noiseDur;
+        var noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        var output = noiseBuffer.getChannelData(0);
+        for (var i = 0; i < bufferSize; i++) output[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2);
+        var noiseSrc = ctx.createBufferSource(); noiseSrc.buffer = noiseBuffer;
+        var noiseFilter = ctx.createBiquadFilter(); noiseFilter.type = 'bandpass'; noiseFilter.frequency.value = 1800; noiseFilter.Q.value = 1.5;
+        var noiseGain = ctx.createGain(); noiseGain.gain.setValueAtTime(0.5, now); noiseGain.gain.exponentialRampToValueAtTime(0.001, now + noiseDur);
+        noiseSrc.connect(noiseFilter); noiseFilter.connect(noiseGain); noiseGain.connect(ctx.destination);
+        noiseSrc.start(now); noiseSrc.stop(now + noiseDur);
+        var partials = [
+          { ratio: 1.00, amp: 0.40, decay: 7.0 }, { ratio: 1.34, amp: 0.30, decay: 5.5 },
+          { ratio: 1.78, amp: 0.28, decay: 5.0 }, { ratio: 2.16, amp: 0.22, decay: 4.0 },
+          { ratio: 2.72, amp: 0.20, decay: 3.5 }, { ratio: 3.41, amp: 0.18, decay: 2.8 },
+          { ratio: 4.18, amp: 0.14, decay: 2.0 }, { ratio: 5.07, amp: 0.10, decay: 1.5 },
+          { ratio: 6.21, amp: 0.08, decay: 1.0 }, { ratio: 7.83, amp: 0.06, decay: 0.7 }
+        ];
+        partials.forEach(function(p) {
+          var osc = ctx.createOscillator(); var gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = fundamental * p.ratio;
+          osc.connect(gain); gain.connect(ctx.destination);
+          gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(p.amp, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+          osc.start(now); osc.stop(now + p.decay + 0.1);
+        });
+      } catch (e) { console.warn('Audio:', e); }
+    }
+
+    var breakPaused = false;
+    function pauseBreakCountdown() {
+      if (breakInterval) { clearInterval(breakInterval); breakInterval = null; }
+      breakPaused = true;
+      var num = document.getElementById('break-countdown'); if (num) num.style.opacity = '0.35';
+    }
+    function resumeBreakCountdown() {
+      breakPaused = false;
+      var num = document.getElementById('break-countdown'); if (num) num.style.opacity = '1';
+      if (breakInterval) clearInterval(breakInterval);
+      breakInterval = setInterval(function() {
+        breakSeconds--;
+        if (breakSeconds <= 0) { breakSeconds = 0; updateBreakDisplay(); clearInterval(breakInterval); breakInterval = null; onBreakEnd(); }
+        else updateBreakDisplay();
+      }, 1000);
+    }
+    function fullCloseBreak() {
+      var overlay = document.getElementById('break-overlay'); if (overlay) overlay.style.display = 'none';
+      stopBreakCountdown(); stopBreakAnimation(); breakPaused = false; breakSeconds = 600;
+      var header = document.getElementById('break-header'); if (header) header.style.display = '';
+      var divider = document.getElementById('break-divider'); if (divider) divider.style.display = '';
+      var num = document.getElementById('break-countdown'); if (num) { num.style.color = '#fff'; num.style.opacity = '1'; }
+      var sub = document.getElementById('break-subtitle'); if (sub) sub.innerHTML = '&nbsp;';
+      updateBreakDisplay();
+    }
+
+    document.addEventListener('keydown', function(e) {
+      var overlay = document.getElementById('break-overlay');
+      var overlayOpen = overlay && overlay.style.display === 'flex';
+      if (e.key === 'P' && e.shiftKey) {
+        if (e.repeat) { e.preventDefault(); e.stopPropagation(); return; }
+        e.preventDefault(); e.stopPropagation();
+        if (!overlay) return;
+        if (overlayOpen) fullCloseBreak();
+        else { overlay.style.display = 'flex'; startBreakCountdown(); }
+        return;
+      }
+      if (e.code === 'Space' && overlayOpen) {
+        e.preventDefault(); e.stopPropagation();
+        if (breakSeconds <= 0) return;
+        if (breakPaused) resumeBreakCountdown(); else pauseBreakCountdown();
+        return;
+      }
+      if (overlayOpen && (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        e.preventDefault(); e.stopPropagation();
+        var wasZero = breakSeconds <= 0;
+        if (e.key === 'ArrowUp') breakSeconds += 60;
+        else if (e.key === 'ArrowDown') breakSeconds = Math.max(0, breakSeconds - 60);
+        else if (e.key === 'ArrowRight') breakSeconds += 1;
+        else if (e.key === 'ArrowLeft') breakSeconds = Math.max(0, breakSeconds - 1);
+        if (wasZero && breakSeconds > 0) {
+          var header2 = document.getElementById('break-header'); if (header2) header2.style.display = '';
+          if (breakInterval) clearInterval(breakInterval);
+          breakInterval = setInterval(function() {
+            breakSeconds--;
+            if (breakSeconds <= 0) { breakSeconds = 0; updateBreakDisplay(); clearInterval(breakInterval); breakInterval = null; onBreakEnd(); }
+            else updateBreakDisplay();
+          }, 1000);
+        }
+        var num = document.getElementById('break-countdown');
+        var sub = document.getElementById('break-subtitle');
+        if (breakSeconds > 0 && num) num.style.color = '#fff';
+        if (breakSeconds > 0 && sub) sub.innerHTML = '&nbsp;';
+        updateBreakDisplay();
+        if (num) { num.style.transform = 'scale(1.05)'; setTimeout(function() { num.style.transform = 'scale(1)'; }, 150); }
+      }
+    }, true);
+
+    /* ============================================================
+       SYNC PREZENTACE PŘES sync.php (JSON polling)
+    ============================================================ */
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var hash = window.__PRESENTER_HASH__ || window.location.hash || '';
+      var role = null;
+      var SECRET = '';
+      var hashMatch = hash.match(/[#&]?k=([^&]+)/);
+      var savedSecret = null;
+      try { savedSecret = sessionStorage.getItem('AIJEOK_PRESENTER_SECRET'); } catch(e) {}
+
+      if (hashMatch) {
+        role = 'presenter'; SECRET = decodeURIComponent(hashMatch[1]);
+        try { sessionStorage.setItem('AIJEOK_PRESENTER_SECRET', SECRET); } catch(e) {}
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch(e) {}
+      } else if (savedSecret) {
+        role = 'presenter'; SECRET = savedSecret;
+      } else if (params.get('role') === 'standalone') {
+        return;
+      } else if (params.get('role') === 'presenter') {
+        role = 'presenter'; SECRET = params.get('secret') || '';
+      } else {
+        role = 'viewer';
+      }
+
+      var SYNC_URL = window.SYNC_URL || params.get('sync_url') || './sync.php';
+
+      function getBreakState() {
+        var overlay = document.getElementById('break-overlay');
+        var active = overlay && overlay.style.display === 'flex';
+        if (!active) return { active: false, startedAtMs: null, totalSeconds: 600, elapsedAtPause: null };
+        if (typeof breakPaused !== 'undefined' && breakPaused) {
+          return { active: true, startedAtMs: null, totalSeconds: 600, elapsedAtPause: 600 - breakSeconds };
+        }
+        return { active: true, startedAtMs: Date.now() - (600 - breakSeconds) * 1000, totalSeconds: 600, elapsedAtPause: null };
+      }
+
+      if (role === 'presenter') {
+        var viewerUrl = 'https://www.aijeok.cz/presentations/business-as-code/?role=viewer';
+        var qrImg = document.getElementById('viewer-qr-img');
+        if (qrImg) qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=' + encodeURIComponent(viewerUrl) + '&bgcolor=ffffff&color=050403&margin=10';
+        console.log('[SYNC] Viewer URL:', viewerUrl);
+
+        var lastSent = '';
+        var sendDebounce = null;
+        function sendStateNow() {
+          var idx = Reveal.getIndices();
+          var h = idx.h || 0, v = idx.v || 0, f = typeof idx.f === 'number' ? idx.f : -1;
+          var hm = window.location.hash.match(/^#\/(\d+)(?:\/(\d+))?(?:\/(\d+))?/);
+          if (hm) { h = parseInt(hm[1], 10) || 0; v = hm[2] !== undefined ? parseInt(hm[2], 10) : 0; f = hm[3] !== undefined ? parseInt(hm[3], 10) : -1; }
+          var state = { secret: SECRET, slide: { h: h, v: v, f: f }, break: getBreakState() };
+          var json = JSON.stringify(state);
+          if (json === lastSent) return;
+          lastSent = json;
+          fetch(SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json }).catch(function(e) { console.warn('sync POST failed:', e); });
+        }
+        function sendState() { clearTimeout(sendDebounce); sendDebounce = setTimeout(sendStateNow, 50); }
+        Reveal.on('slidechanged', function() { lastSent = ''; sendStateNow(); setTimeout(function() { lastSent = ''; sendStateNow(); }, 150); });
+        Reveal.on('fragmentshown', sendState);
+        Reveal.on('fragmenthidden', sendState);
+        document.addEventListener('keydown', function(e) {
+          if ((e.key === 'P' && e.shiftKey) || e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') setTimeout(sendState, 100);
+        }, false);
+        setTimeout(sendStateNow, 1500);
+        setInterval(sendStateNow, 2000);
+        console.log('[SYNC] Presenter mode aktivní');
+      }
+
+      if (role === 'viewer') {
+        function lockViewerInput() {
+          if (typeof Reveal === 'undefined') return;
+          try { Reveal.configure({ keyboard: false, touch: false, controls: false, progress: false, overview: false, mouseWheel: false, navigationMode: 'linear', autoSlide: 0 }); } catch (e) {}
+        }
+        if (Reveal.isReady && Reveal.isReady()) lockViewerInput();
+        else if (Reveal.on) Reveal.on('ready', lockViewerInput);
+        setTimeout(lockViewerInput, 1000);
+
+        ['touchstart', 'touchmove', 'touchend', 'wheel', 'mousedown', 'click'].forEach(function(ev) {
+          document.addEventListener(ev, function(e) {
+            if (e.target.closest && e.target.closest('.reveal')) {
+              if (ev !== 'wheel' && ev !== 'touchmove') return;
+              e.preventDefault(); e.stopPropagation();
+            }
+          }, { capture: true, passive: false });
+        });
+
+        var lastViewerState = { slideKey: '', breakActive: null, startedAtMs: null };
+
+        function applyState(state) {
+          if (!state) return;
+          var s = state.slide || {};
+          var slideKey = (s.h || 0) + '/' + (s.v || 0) + '/' + (typeof s.f === 'number' ? s.f : -1);
+          if (slideKey !== lastViewerState.slideKey) {
+            var targetH = s.h || 0, targetV = s.v || 0, targetF = typeof s.f === 'number' ? s.f : -1;
+            try {
+              var newHash = '#/' + targetH + '/' + targetV + (targetF >= 0 ? '/' + targetF : '');
+              if (window.location.hash !== newHash) window.location.hash = newHash;
+              if (targetF >= 0) Reveal.slide(targetH, targetV, targetF);
+              else Reveal.slide(targetH, targetV);
+              setTimeout(function() {
+                var verifyIdx = Reveal.getIndices();
+                if (verifyIdx.h === targetH && verifyIdx.v === targetV) lastViewerState.slideKey = slideKey;
+              }, 50);
+              var capturedSlideKey = slideKey, capturedTargetF = targetF, capturedTargetH = targetH, capturedTargetV = targetV;
+              setTimeout(function() {
+                if (lastViewerState.slideKey !== capturedSlideKey) return;
+                var slide = Reveal.getCurrentSlide && Reveal.getCurrentSlide();
+                if (!slide) return;
+                var actualIdx = Reveal.getIndices();
+                if (actualIdx.h !== capturedTargetH || actualIdx.v !== capturedTargetV) return;
+                var frags = slide.querySelectorAll('.fragment');
+                for (var i = 0; i < frags.length; i++) {
+                  var fIdx = parseInt(frags[i].getAttribute('data-fragment-index'), 10);
+                  if (isNaN(fIdx)) fIdx = i;
+                  if (fIdx <= capturedTargetF) frags[i].classList.add('visible');
+                  else { frags[i].classList.remove('visible'); frags[i].classList.remove('current-fragment'); }
+                }
+              }, 200);
+            } catch (e) { console.warn('slide sync failed:', e); }
+          }
+          var b = state.break || { active: false };
+          var overlay = document.getElementById('break-overlay'); if (!overlay) return;
+          var overlayOpen = overlay.style.display === 'flex';
+          if (b.active && !overlayOpen) {
+            overlay.style.display = 'flex';
+            if (typeof startBreakAnimation === 'function') startBreakAnimation();
+            applyViewerBreakTime(b); startViewerLocalTimer();
+          } else if (!b.active && overlayOpen) {
+            overlay.style.display = 'none'; stopViewerLocalTimer();
+            if (typeof stopBreakAnimation === 'function') stopBreakAnimation();
+            window.__viewerGongPlayed = false;
+            var header = document.getElementById('break-header'); if (header) header.style.display = '';
+            var num = document.getElementById('break-countdown'); if (num) { num.style.color = '#fff'; num.style.opacity = '1'; num.innerHTML = '10:00'; }
+          } else if (b.active && overlayOpen) {
+            applyViewerBreakTime(b);
+          }
+        }
+
+        function applyViewerBreakTime(b) {
+          if (b.elapsedAtPause !== null && b.elapsedAtPause !== undefined) {
+            window.__viewerBreakPaused = true;
+            window.__viewerRemaining = Math.max(0, b.totalSeconds - b.elapsedAtPause);
+            window.__viewerStartedAtMs = null;
+          } else if (b.startedAtMs) {
+            window.__viewerBreakPaused = false;
+            window.__viewerStartedAtMs = b.startedAtMs;
+            window.__viewerTotalSeconds = b.totalSeconds || 600;
+          }
+          updateViewerCountdown();
+        }
+
+        function updateViewerCountdown() {
+          var el = document.getElementById('break-countdown'); if (!el) return;
+          var remaining;
+          if (window.__viewerBreakPaused) { remaining = window.__viewerRemaining || 0; el.style.opacity = '0.35'; }
+          else if (window.__viewerStartedAtMs) {
+            var elapsed = Math.floor((Date.now() - window.__viewerStartedAtMs) / 1000);
+            remaining = Math.max(0, (window.__viewerTotalSeconds || 600) - elapsed);
+            el.style.opacity = '1';
+          } else return;
+          var header = document.getElementById('break-header');
+          if (remaining === 0) {
+            if (header) header.style.display = 'none';
+            el.innerHTML = '<span style="font-family: \'Libre Baskerville\', serif; font-size: clamp(36px, 10vw, 160px); letter-spacing: 0; color: var(--accent); display: inline-block; max-width: 92vw; line-height: 1;">POKRAČUJEME</span>';
+            el.style.color = 'var(--accent)';
+            if (!window.__viewerGongPlayed) { window.__viewerGongPlayed = true; if (typeof playTheatreBell === 'function') playTheatreBell(); }
+            return;
+          }
+          if (header) header.style.display = '';
+          window.__viewerGongPlayed = false;
+          var m = Math.floor(remaining / 60), s = remaining % 60;
+          var mStr = String(m), sStr = (s < 10 ? '0' : '') + s;
+          var html = '';
+          for (var i = 0; i < mStr.length; i++) html += '<span style="display:inline-block; width:0.7em; text-align:center;">' + mStr[i] + '</span>';
+          html += '<span style="display:inline-block; width:0.45em; text-align:center; margin: 0 0.05em;">:</span>';
+          for (var j = 0; j < sStr.length; j++) html += '<span style="display:inline-block; width:0.7em; text-align:center;">' + sStr[j] + '</span>';
+          el.innerHTML = html; el.style.color = '#fff';
+        }
+
+        var viewerLocalTimer = null;
+        function startViewerLocalTimer() { if (viewerLocalTimer) clearInterval(viewerLocalTimer); updateViewerCountdown(); viewerLocalTimer = setInterval(updateViewerCountdown, 250); }
+        function stopViewerLocalTimer() { if (viewerLocalTimer) { clearInterval(viewerLocalTimer); viewerLocalTimer = null; } }
+
+        function pollState() {
+          fetch(SYNC_URL + '?_=' + Date.now(), { cache: 'no-store' })
+            .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function(state) { applyState(state); })
+            .catch(function(e) { console.warn('sync poll failed:', e); });
+        }
+        pollState();
+        setInterval(pollState, 1000);
+
+        document.addEventListener('keydown', function(e) {
+          if (e.ctrlKey || e.altKey || e.metaKey) return;
+          if (e.key && e.key.length > 1 && e.key.charAt(0) === 'F' && !isNaN(parseInt(e.key.slice(1)))) return;
+          var navKeys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown','Space',' '];
+          if (navKeys.indexOf(e.key) !== -1) { e.stopPropagation(); e.preventDefault(); }
+        }, true);
+
+        console.log('[SYNC] Viewer mode aktivní');
+      }
+    })();
+
+  </script>
+</body>
+</html>
